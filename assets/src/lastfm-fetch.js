@@ -1,43 +1,42 @@
-// Top 10 artists from Last.fm in the past month
+// Top 10 artists from Last.fm in the past month (/now)
+//
+// On /now, <ul id="lastfm-top-artists"> lives inside the omg.lol content that
+// now.js injects asynchronously, so we render both on DOM ready and when
+// now.js dispatches "nowContentRendered" (whichever finds the list first).
 
-// Require dayjs from 'dayjs'
-const locale_es_mx = require("dayjs/locale/es-mx");
-const dayjs = require("dayjs");
-dayjs.locale("es-mx");
-const relativeTime = require("dayjs/plugin/relativeTime");
-dayjs.extend(relativeTime);
+import { escapeHtml, fetchLastfm } from "./lastfm-utils";
 
-// Function to display Last.fm top artists
-function displayLastFmTopArtists() {
-    fetch("https://luiscarlospando.com/api/lastfmTopArtists", {
-        method: "GET",
-        headers: { "Content-type": "application/json;charset=UTF-8" },
-    })
-        .then((response) => response.json())
-        .then((data) => {
-            // Retrieve last 10 posts, fetch links and display them on the /now page
-            let ready = (callback) => {
-                if (document.readyState != "loading") callback();
-                else document.addEventListener("DOMContentLoaded", callback);
-            };
+let artistsPromise = null;
 
-            ready(() => {
-                /* Do things after DOM has fully loaded */
-                if (document.getElementById("lastfm-top-artists") !== null) {
-                    console.log("✅ #lastfm-top-artists si existe en el DOM");
-                    for (let i = 0; i < data.topartists.artist.length; i++) {
-                        document.getElementById(
-                            "lastfm-top-artists"
-                        ).innerHTML +=
-                            `<li><a href="${data.topartists.artist[i].url}" target="_blank">${data.topartists.artist[i].name}</a></li>`;
-                    }
-                } else {
-                    console.log("❌ #lastfm-top-artists no existe en el DOM");
-                }
-            });
-        })
-        .catch((error) => console.error(error));
+function getTopArtists() {
+    artistsPromise ??= fetchLastfm("lastfmTopArtists").then(
+        (data) => data.topartists?.artist ?? []
+    );
+    return artistsPromise;
 }
 
-// Function calls
-displayLastFmTopArtists();
+async function displayLastFmTopArtists() {
+    const list = document.getElementById("lastfm-top-artists");
+    if (!list || list.dataset.rendered) return;
+    list.dataset.rendered = "true";
+
+    try {
+        const artists = await getTopArtists();
+        list.innerHTML = artists
+            .map(
+                (artist) =>
+                    `<li><a href="${escapeHtml(artist.url)}" target="_blank" rel="noopener">${escapeHtml(artist.name)}</a></li>`
+            )
+            .join("");
+    } catch (error) {
+        console.error("Error al obtener top artistas de Last.fm:", error);
+    }
+}
+
+document.addEventListener("nowContentRendered", displayLastFmTopArtists);
+
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", displayLastFmTopArtists);
+} else {
+    displayLastFmTopArtists();
+}

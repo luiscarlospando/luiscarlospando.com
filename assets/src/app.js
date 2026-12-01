@@ -9,7 +9,6 @@ import { injectSpeedInsights } from "@vercel/speed-insights";
 
 // App dependencies
 import "bootstrap";
-import "./lastfm.jquery";
 import "./jquery.rss.min";
 import "./prism";
 import "./jquery.mmenu.min.all";
@@ -36,7 +35,7 @@ import "./masonry";
 import "./load-more-photos";
 import "./back-to-top";
 import "./deepl";
-import "./lastfm-last-played";
+import "./lastfm-now-playing";
 import "./button-press";
 import "./dismissable-alert";
 import "./blogroll";
@@ -52,7 +51,6 @@ import "./other";
 
 // React components
 import "./components/navigation";
-import "./components/currentlyListening";
 import "./components/backToTop";
 
 // Run Vercel Speed Insights

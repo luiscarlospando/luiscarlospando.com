@@ -114,6 +114,7 @@ exclude:
     - webpack.config.js
     - assets/src/
     - node-scripts/
+    - docs/
     - TEMP_CHANGELOG.md
     - _changelog-header.md
     - .changelog-template.hbs

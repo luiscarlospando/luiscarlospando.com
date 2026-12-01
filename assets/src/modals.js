@@ -1,4 +1,9 @@
 import { getAlbumByIndex } from "./lastfm-albums-fetch";
+import {
+    COVER_PLACEHOLDER_URL,
+    escapeHtml,
+    getLastfmImage,
+} from "./lastfm-utils";
 
 // Helper functions for nav container visibility
 function hideNavContainer() {
@@ -196,12 +201,12 @@ function buildAlbumStreamingLinksHTML(album) {
     const spotifyUrl = `https://open.spotify.com/search/${encodeURIComponent(`${artistName} ${albumTitle}`)}`;
 
     return `
-        ${album.apple_music_url ? `<li><a class="btn btn-primary btn-sm" href="${album.apple_music_url}" target="_blank" rel="noopener"><i class="fa-brands fa-apple" aria-hidden="true"></i> Abrir en Apple Music</a></li>` : ""}
+        ${album.apple_music_url ? `<li><a class="btn btn-primary btn-sm" href="${escapeHtml(album.apple_music_url)}" target="_blank" rel="noopener"><i class="fa-brands fa-apple" aria-hidden="true"></i> Abrir en Apple Music</a></li>` : ""}
         <li>
           <a class="btn btn-primary btn-sm" href="${spotifyUrl}" target="_blank" rel="noopener"><i class="fa-brands fa-spotify" aria-hidden="true"></i> Abrir en Spotify</a>
         </li>
         <li>
-          <a class="btn btn-primary btn-sm" href="${album.url}" target="_blank" rel="noopener"><i class="fa-brands fa-lastfm" aria-hidden="true"></i> Abrir en Last.fm</a>
+          <a class="btn btn-primary btn-sm" href="${escapeHtml(album.url)}" target="_blank" rel="noopener"><i class="fa-brands fa-lastfm" aria-hidden="true"></i> Abrir en Last.fm</a>
         </li>`;
 }
 
@@ -211,9 +216,8 @@ function openAlbumModal(index) {
 
     const artistName = album.artist.name;
     const albumTitle = album.name;
-    const albumArtUrl = album.image[3]?.["#text"];
     const finalImageUrl =
-        albumArtUrl || "https://placehold.co/300x300?text=Portada+no+encontrada";
+        getLastfmImage(album.image, 3) || COVER_PLACEHOLDER_URL;
 
     document.getElementById("albumModalLabel").textContent = albumTitle;
     document.getElementById("albumModalArtist").textContent = artistName;

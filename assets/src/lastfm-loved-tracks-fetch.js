@@ -1,5 +1,12 @@
 // Most recent loved tracks from Last.fm
 
+import {
+    COVER_PLACEHOLDER_URL,
+    escapeHtml,
+    fetchLastfm,
+    getLastfmImage,
+} from "./lastfm-utils";
+
 // Config
 const ITEMS_PER_PAGE = 20; // items per page for pagination
 
@@ -251,13 +258,12 @@ function displayLastFmLovedTracks() {
             <i class="fas fa-spinner fa-spin" aria-hidden="true"></i> Cargando canciones favoritas...
         </li>`;
 
-    fetch("https://luiscarlospando.com/api/lastfmLovedTracks")
-        .then((response) => response.json())
+    fetchLastfm("lastfmLovedTracks")
         .then((data) => {
             console.log("✅ #loved-tracks exists in DOM. Loading tracks...");
 
             // Get the list of tracks from the JSON response
-            allTracks = data.lovedtracks.track;
+            allTracks = data.lovedtracks?.track ?? [];
 
             // Update the "last updated" notice with the most recent track's date
             if (allTracks.length > 0) {
@@ -286,16 +292,18 @@ function displayLastFmLovedTracks() {
 function buildStreamingLinksHTML(track) {
     const artistName = track.artist.name;
     const trackTitle = track.name;
+    const appleMusicUrl = escapeHtml(track.apple_music_url);
+    const lastfmUrl = escapeHtml(track.url);
     const spotifyUrl = `https://open.spotify.com/search/${encodeURIComponent(`${artistName} ${trackTitle}`)}`;
 
     return `
                     <ul class="list-inline mb-0">
-                      ${track.apple_music_url ? `<li class="list-inline-item"><a class="btn btn-primary btn-sm mb-2 mb-lg-0" href="${track.apple_music_url}" target="_blank" rel="noopener"><i class="fa-brands fa-apple" aria-hidden="true"></i> Abrir en Apple Music</a></li>` : ""}
+                      ${track.apple_music_url ? `<li class="list-inline-item"><a class="btn btn-primary btn-sm mb-2 mb-lg-0" href="${appleMusicUrl}" target="_blank" rel="noopener"><i class="fa-brands fa-apple" aria-hidden="true"></i> Abrir en Apple Music</a></li>` : ""}
                       <li class="list-inline-item">
                         <a class="btn btn-primary btn-sm mb-2 mb-lg-0" href="${spotifyUrl}" target="_blank" rel="noopener"><i class="fa-brands fa-spotify" aria-hidden="true"></i> Abrir en Spotify</a>
                       </li>
                       <li class="list-inline-item">
-                        <a class="btn btn-primary btn-sm mb-2 mb-lg-0" href="${track.url}" target="_blank" rel="noopener"><i class="fa-brands fa-lastfm" aria-hidden="true"></i> Abrir en Last.fm</a>
+                        <a class="btn btn-primary btn-sm mb-2 mb-lg-0" href="${lastfmUrl}" target="_blank" rel="noopener"><i class="fa-brands fa-lastfm" aria-hidden="true"></i> Abrir en Last.fm</a>
                       </li>
                     </ul>`;
 }
@@ -311,35 +319,21 @@ function renderPaginatedTracks() {
 
     list.innerHTML = tracks
         .map((track, index) => {
-            const artistName = track.artist.name;
-            const trackTitle = track.name;
+            const artistName = escapeHtml(track.artist.name);
+            const trackTitle = escapeHtml(track.name);
+            const trackUrl = escapeHtml(track.url);
+            const previewUrl = escapeHtml(track.preview_url || "");
 
-            // Check if any image is available and not the placeholder
-            let albumArtUrl = "";
-            const hasRealImage = track.image.some(
-                (img) =>
-                    img["#text"] &&
-                    !img["#text"].includes("2a96cbd8b46e442fc41c2b86b821562f")
+            // Extralarge image (index 3), or placeholder if missing
+            const finalImageUrl = escapeHtml(
+                getLastfmImage(track.image, 3) || COVER_PLACEHOLDER_URL
             );
-
-            if (hasRealImage) {
-                // Get the extralarge image (index 3)
-                albumArtUrl = track.image[3]["#text"];
-            }
-
-            const trackUrl = track.url;
-            const previewUrl = track.preview_url;
-
-            // Use custom placeholder if album art URL is empty
-            const finalImageUrl =
-                albumArtUrl ||
-                "https://placehold.co/300x300?text=Portada+no+encontrada";
 
             // Use lazy loading for images - load immediately for first 3 items, lazy load the rest
             const loadingAttr =
                 index < 3 ? 'loading="eager"' : 'loading="lazy"';
 
-            const artworkHTML = `<img src="${finalImageUrl}" ${loadingAttr} data-toggle="tooltip" data-placement="top" alt="${artistName} - ${trackTitle}" title="${artistName} - ${trackTitle}" class="track-artwork rounded w-100 mb-4 mb-md-0 img-fluid" onerror="this.onerror=null; this.src='https://placehold.co/300x300?text=Portada+no+encontrada'">`;
+            const artworkHTML = `<img src="${finalImageUrl}" ${loadingAttr} data-toggle="tooltip" data-placement="top" alt="${artistName} - ${trackTitle}" title="${artistName} - ${trackTitle}" class="track-artwork rounded w-100 mb-4 mb-md-0 img-fluid" onerror="this.onerror=null; this.src='${COVER_PLACEHOLDER_URL}'">`;
 
             const audioHTML = previewUrl
                 ? `<audio preload="none" controls aria-label="Preview: ${trackTitle} — ${artistName}"><source src="${previewUrl}" type="audio/mp4">Tu navegador no soporta el elemento de audio.</audio>`

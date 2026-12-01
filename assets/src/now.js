@@ -48,6 +48,10 @@ function getNowContent() {
 
                 document.getElementById("now-content").innerHTML =
                     converter.makeHtml(cleanContent);
+
+                // Let widgets inside the omg.lol content (e.g. the Last.fm
+                // top artists list) know their containers now exist.
+                document.dispatchEvent(new CustomEvent("nowContentRendered"));
             } else {
                 console.log("❌ #now-content no existe en el DOM");
             }

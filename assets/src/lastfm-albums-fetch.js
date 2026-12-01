@@ -1,5 +1,12 @@
 // Top albums from Last.fm in the past month
 
+import {
+    COVER_PLACEHOLDER_URL,
+    escapeHtml,
+    fetchLastfm,
+    getLastfmImage,
+} from "./lastfm-utils";
+
 let allAlbums = [];
 
 // Accessor used by modals.js to populate the album modal without
@@ -22,15 +29,14 @@ function displayLastFmTopAlbums() {
             <i class="fas fa-spinner fa-spin"></i> Cargando álbumes...
         </div>`;
 
-    fetch("https://luiscarlospando.com/api/lastfmTopAlbums")
-        .then((response) => response.json())
+    fetchLastfm("lastfmTopAlbums")
         .then((data) => {
             console.log(
                 "✅ #lastfm-albums-grid exists in DOM. Loading albums..."
             );
 
             // Get the list of albums from the JSON response
-            allAlbums = data.topalbums.album;
+            allAlbums = data.topalbums?.album ?? [];
 
             // Clear container
             container.innerHTML = "";
@@ -42,14 +48,13 @@ function displayLastFmTopAlbums() {
             allAlbums.forEach((album, index) => {
                 const artistName = album.artist.name;
                 const albumTitle = album.name;
-                // The API returns several images. The 3rd one (index 3) is usually 'extralarge', which is ideal for this.
-                const albumArtUrl = album.image[3]["#text"];
-                const fullTitle = `${artistName} - ${albumTitle}`;
+                // Index 3 is 'extralarge', which is ideal for the grid.
+                const fullTitle = escapeHtml(`${artistName} - ${albumTitle}`);
 
                 // Use placeholder if album art URL is empty
-                const finalImageUrl =
-                    albumArtUrl ||
-                    "https://placehold.co/300x300?text=Portada+no+encontrada";
+                const finalImageUrl = escapeHtml(
+                    getLastfmImage(album.image, 3) || COVER_PLACEHOLDER_URL
+                );
 
                 // Load first 6 images immediately, lazy load the rest
                 const loadingAttr =
@@ -73,7 +78,7 @@ function displayLastFmTopAlbums() {
                                     title="${fullTitle}"
                                     alt="${fullTitle}"
                                     ${loadingAttr}
-                                    onerror="this.onerror=null; this.src='https://placehold.co/300x300?text=Portada+no+encontrada'"
+                                    onerror="this.onerror=null; this.src='${COVER_PLACEHOLDER_URL}'"
                                 />
                                 <div class="album-cover-indicator"><i class="fa-solid fa-headphones" aria-hidden="true"></i></div>
                             </div>

@@ -39,3 +39,6 @@ yarn-error.log*
 
 # Temporary files
 TEMP_CHANGELOG.md
+
+# Documentación interna (no versionada)
+docs/

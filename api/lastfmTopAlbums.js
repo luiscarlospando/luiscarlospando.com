@@ -1,82 +1,56 @@
+// Top 18 albums from Last.fm in the past month, enriched with Apple Music links.
+// Consumed by assets/src/lastfm-albums-fetch.js (/music).
+
+import {
+    LASTFM_USERNAME,
+    handlePreflight,
+    lastfmRequest,
+    mapWithConcurrency,
+    searchItunes,
+    sendError,
+} from "./_lib/lastfm.js";
+
+const ITUNES_CONCURRENCY = 4;
+
 export default async function handler(req, res) {
-  res.setHeader("Access-Control-Allow-Origin", "*");
-  res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
-  res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+    if (handlePreflight(req, res)) return;
 
-  const apiKey = process.env.LASTFM_API_KEY;
-  const username = "luiscarlospando";
+    try {
+        const data = await lastfmRequest("user.gettopalbums", {
+            user: LASTFM_USERNAME,
+            period: "1month",
+            limit: 18,
+        });
 
-  if (!apiKey) {
-    console.error("Missing Last.fm API key");
-    return res.status(500).json({
-      error: "Server misconfiguration: Missing Last.fm API key",
-    });
-  }
+        const albums = data.topalbums?.album ?? [];
 
-  try {
-    const fetch = (await import("node-fetch")).default;
-
-    const response = await fetch(
-      `https://ws.audioscrobbler.com/2.0/?method=user.gettopalbums&user=${username}&api_key=${apiKey}&format=json&period=1month&limit=18`,
-    );
-
-    if (!response.ok) {
-      const errorText = await response.text();
-      console.error(
-        "Failed to fetch data from Last.fm",
-        response.status,
-        errorText,
-      );
-      return res.status(response.status).json({
-        error: "Failed to fetch data from Last.fm",
-        details: errorText,
-      });
-    }
-
-    const data = await response.json();
-    const albums = data.topalbums.album;
-
-    // Enrich each album with its Apple Music link from iTunes
-    const enrichedAlbums = await Promise.all(
-      albums.map(async (album) => {
-        try {
-          let appleMusicUrl = null;
-          const itunesResponse = await fetch(
-            `https://itunes.apple.com/search?term=${encodeURIComponent(album.artist.name + " " + album.name)}&entity=album&limit=1`,
-          );
-
-          if (itunesResponse.ok) {
-            const itunesData = await itunesResponse.json();
-            if (itunesData.results && itunesData.results.length > 0) {
-              appleMusicUrl = itunesData.results[0].collectionViewUrl;
+        const enrichedAlbums = await mapWithConcurrency(
+            albums,
+            ITUNES_CONCURRENCY,
+            async (album) => {
+                const result = await searchItunes(
+                    `${album.artist.name} ${album.name}`,
+                    "album"
+                );
+                return {
+                    ...album,
+                    apple_music_url: result?.collectionViewUrl ?? null,
+                };
             }
-          }
+        );
 
-          return {
-            ...album,
-            apple_music_url: appleMusicUrl,
-          };
-        } catch (error) {
-          console.error(
-            `Error fetching iTunes link for ${album.name}:`,
-            error,
-          );
-          return album;
-        }
-      }),
-    );
-
-    console.log("Top albums data fetched and enriched successfully from Last.fm");
-    return res.status(200).json({
-      topalbums: {
-        ...data.topalbums,
-        album: enrichedAlbums,
-      },
-    });
-  } catch (error) {
-    console.error("Error fetching Last.fm top albums:", error);
-    return res
-      .status(500)
-      .json({ error: "Internal Server Error", details: error.message });
-  }
+        // Monthly stats change slowly: 6 h edge cache, 1 day stale.
+        res.setHeader(
+            "Cache-Control",
+            "public, s-maxage=21600, stale-while-revalidate=86400"
+        );
+        return res.status(200).json({
+            topalbums: {
+                ...data.topalbums,
+                album: enrichedAlbums,
+            },
+        });
+    } catch (error) {
+        return sendError(res, error, "Error fetching Last.fm top albums");
+    }
 }

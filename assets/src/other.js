@@ -137,9 +137,6 @@ export function addExternalLinkIcons(root = document) {
 
         waitForBackToTop();
 
-        // Last.fm now playing
-        $("#lastfm").lastplayed({ username: "luiscarlospando", refresh: 30 });
-
         // Generic collapse
         const collapseButtons = document.querySelectorAll(
             '[data-toggle="collapse"]'

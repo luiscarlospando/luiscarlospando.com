@@ -1,110 +1,70 @@
-export default async function handler(req, res) {
-    res.setHeader("Access-Control-Allow-Origin", "*");
-    res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
-    res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+// 100 most recent loved tracks from Last.fm, enriched with album art
+// (track.getInfo) and an Apple Music link + audio preview (iTunes Search).
+// Consumed by assets/src/lastfm-loved-tracks-fetch.js and api/loved-tracks.js (RSS).
 
-    const apiKey = process.env.LASTFM_API_KEY;
-    const username = "luiscarlospando";
+import {
+    LASTFM_USERNAME,
+    handlePreflight,
+    lastfmRequest,
+    mapWithConcurrency,
+    searchItunes,
+    sendError,
+} from "./_lib/lastfm.js";
 
-    if (!apiKey) {
-        console.error("Missing Last.fm API key");
-        return res.status(500).json({
-            error: "Server misconfiguration: Missing Last.fm API key",
+// Each track costs 2 upstream calls. Keep bursts small: Last.fm asks for
+// ~5 req/s per key and iTunes Search throttles aggressively.
+const ENRICH_CONCURRENCY = 4;
+
+async function getAlbumImages(track) {
+    try {
+        const info = await lastfmRequest("track.getInfo", {
+            artist: track.artist.name,
+            track: track.name,
         });
+        return info.track?.album?.image ?? track.image;
+    } catch (error) {
+        console.error(
+            `track.getInfo failed for ${track.name}:`,
+            error.message
+        );
+        return track.image;
     }
+}
+
+export default async function handler(req, res) {
+    if (handlePreflight(req, res)) return;
 
     try {
-        const fetch = (await import("node-fetch")).default;
+        const data = await lastfmRequest("user.getlovedtracks", {
+            user: LASTFM_USERNAME,
+            limit: 100,
+        });
 
-        // Get loved tracks
-        const response = await fetch(
-            `https://ws.audioscrobbler.com/2.0/?method=user.getlovedtracks&user=${username}&api_key=${apiKey}&format=json&limit=100`
+        const tracks = data.lovedtracks?.track ?? [];
+
+        const enrichedTracks = await mapWithConcurrency(
+            tracks,
+            ENRICH_CONCURRENCY,
+            async (track) => {
+                const [image, itunes] = await Promise.all([
+                    getAlbumImages(track),
+                    searchItunes(`${track.artist.name} ${track.name}`, "song"),
+                ]);
+
+                return {
+                    ...track,
+                    image,
+                    preview_url: itunes?.previewUrl ?? null,
+                    apple_music_url: itunes?.trackViewUrl ?? null,
+                };
+            }
         );
 
-        if (!response.ok) {
-            const errorText = await response.text();
-            console.error(
-                "Failed to fetch data from Last.fm",
-                response.status,
-                errorText
-            );
-            return res.status(response.status).json({
-                error: "Failed to fetch data from Last.fm",
-                details: errorText,
-            });
-        }
-
-        const data = await response.json();
-        const tracks = data.lovedtracks.track;
-
-        // Enrich each track with album and preview information
-        const enrichedTracks = await Promise.all(
-            tracks.map(async (track) => {
-                try {
-                    // Get track info to obtain album art
-                    const trackInfoResponse = await fetch(
-                        `https://ws.audioscrobbler.com/2.0/?method=track.getInfo&api_key=${apiKey}&artist=${encodeURIComponent(track.artist.name)}&track=${encodeURIComponent(track.name)}&format=json`
-                    );
-
-                    let albumImages = track.image;
-
-                    if (trackInfoResponse.ok) {
-                        const trackInfo = await trackInfoResponse.json();
-
-                        // If track info has album with images, use those
-                        if (
-                            trackInfo.track &&
-                            trackInfo.track.album &&
-                            trackInfo.track.album.image
-                        ) {
-                            albumImages = trackInfo.track.album.image;
-                        }
-                    }
-
-                    // Get preview and Apple Music link from iTunes
-                    let previewUrl = null;
-                    let appleMusicUrl = null;
-                    try {
-                        const itunesResponse = await fetch(
-                            `https://itunes.apple.com/search?term=${encodeURIComponent(track.artist.name + " " + track.name)}&entity=song&limit=1`
-                        );
-
-                        if (itunesResponse.ok) {
-                            const itunesData = await itunesResponse.json();
-                            if (
-                                itunesData.results &&
-                                itunesData.results.length > 0
-                            ) {
-                                previewUrl = itunesData.results[0].previewUrl;
-                                appleMusicUrl =
-                                    itunesData.results[0].trackViewUrl;
-                            }
-                        }
-                    } catch (error) {
-                        console.error(
-                            `Error fetching iTunes preview for ${track.name}:`,
-                            error
-                        );
-                    }
-
-                    return {
-                        ...track,
-                        image: albumImages,
-                        preview_url: previewUrl,
-                        apple_music_url: appleMusicUrl,
-                    };
-                } catch (error) {
-                    console.error(
-                        `Error fetching info for ${track.name}:`,
-                        error
-                    );
-                    return track;
-                }
-            })
-        );
-
-        console.log(
-            "Loved tracks data fetched and enriched successfully from Last.fm"
+        // Expensive to build (~200 upstream calls) and loves change rarely.
+        // The RSS feed (api/loved-tracks.js) reads this cached response.
+        res.setHeader(
+            "Cache-Control",
+            "public, s-maxage=1800, stale-while-revalidate=86400"
         );
         return res.status(200).json({
             lovedtracks: {
@@ -113,9 +73,6 @@ export default async function handler(req, res) {
             },
         });
     } catch (error) {
-        console.error("Error fetching Last.fm loved tracks:", error);
-        return res
-            .status(500)
-            .json({ error: "Internal Server Error", details: error.message });
+        return sendError(res, error, "Error fetching Last.fm loved tracks");
     }
 }

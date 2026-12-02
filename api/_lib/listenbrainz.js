@@ -17,9 +17,10 @@ export const PROVIDER = {
 const API_ROOT = "https://api.listenbrainz.org/1";
 const USER_AGENT = "luiscarlospando.com/1.0 ( https://luiscarlospando.com )";
 
-// ListenBrainz has artist/album pages; recordings link to MusicBrainz.
-const TRACK_LINK = { name: "MusicBrainz", icon: "fa-solid fa-compact-disc" };
-const LB_LINK = { name: "ListenBrainz", icon: "fa-solid fa-headphones" };
+// ListenBrainz is only the data source: Last.fm is still the main public
+// scrobbling profile, so tracks, artists and albums all link to Last.fm
+// (its pages need no API key).
+const LASTFM_LINK = { name: "Last.fm", icon: "fa-brands fa-lastfm" };
 
 const COVER_SIZE = 500; // Cover Art Archive thumbnails: 250, 500 or 1200
 
@@ -63,8 +64,23 @@ function coverUrl(caaReleaseMbid, caaId) {
     return `https://coverartarchive.org/release/${caaReleaseMbid}/${caaId}-${COVER_SIZE}.jpg`;
 }
 
-function recordingUrl(mbid) {
-    return mbid ? `https://musicbrainz.org/recording/${mbid}` : null;
+// Last.fm URL slug: URI-encoded with spaces as "+" ("+" itself → %2B).
+function lastfmSlug(value) {
+    return encodeURIComponent(value).replace(/%20/g, "+");
+}
+
+function lastfmArtistUrl(artist) {
+    return artist ? `https://www.last.fm/music/${lastfmSlug(artist)}` : null;
+}
+
+function lastfmAlbumUrl(artist, album) {
+    if (!artist || !album) return null;
+    return `${lastfmArtistUrl(artist)}/${lastfmSlug(album)}`;
+}
+
+function lastfmTrackUrl(artist, title) {
+    if (!artist || !title) return null;
+    return `${lastfmArtistUrl(artist)}/_/${lastfmSlug(title)}`;
 }
 
 // Normalizes a listen / feedback track_metadata object.
@@ -80,7 +96,7 @@ function trackFromMetadata(meta = {}, recordingMbid = null) {
         title: meta.track_name ?? "",
         artist: meta.artist_name ?? "",
         album: meta.release_name || null,
-        url: recordingUrl(mbid),
+        url: lastfmTrackUrl(meta.artist_name, meta.track_name),
         image: coverUrl(mapping.caa_release_mbid, mapping.caa_id),
         mbid,
     };
@@ -95,7 +111,7 @@ export async function getNowPlaying() {
     const current = playing?.payload?.listens?.[0];
     if (current) {
         return {
-            link: TRACK_LINK,
+            link: LASTFM_LINK,
             track: {
                 ...trackFromMetadata(current.track_metadata),
                 nowPlaying: true,
@@ -108,10 +124,10 @@ export async function getNowPlaying() {
         count: 1,
     });
     const last = recent?.payload?.listens?.[0];
-    if (!last) return { link: TRACK_LINK, track: null };
+    if (!last) return { link: LASTFM_LINK, track: null };
 
     return {
-        link: TRACK_LINK,
+        link: LASTFM_LINK,
         track: {
             ...trackFromMetadata(last.track_metadata),
             nowPlaying: false,
@@ -155,12 +171,10 @@ export async function getTopArtists({ limit }) {
     return {
         range,
         updatedAt: payload?.last_updated ?? null,
-        link: LB_LINK,
+        link: LASTFM_LINK,
         items: (payload?.artists ?? []).map((artist) => ({
             name: artist.artist_name,
-            url: artist.artist_mbid
-                ? `https://listenbrainz.org/artist/${artist.artist_mbid}/`
-                : null,
+            url: lastfmArtistUrl(artist.artist_name),
             playCount: artist.listen_count ?? null,
             mbid: artist.artist_mbid ?? null,
         })),
@@ -177,13 +191,11 @@ export async function getTopAlbums({ limit }) {
     return {
         range,
         updatedAt: payload?.last_updated ?? null,
-        link: LB_LINK,
+        link: LASTFM_LINK,
         items: (payload?.release_groups ?? []).map((group) => ({
             title: group.release_group_name,
             artist: group.artist_name,
-            url: group.release_group_mbid
-                ? `https://listenbrainz.org/album/${group.release_group_mbid}/`
-                : null,
+            url: lastfmAlbumUrl(group.artist_name, group.release_group_name),
             image: coverUrl(group.caa_release_mbid, group.caa_id),
             playCount: group.listen_count ?? null,
             mbid: group.release_group_mbid ?? null,
@@ -207,5 +219,5 @@ export async function getLovedTracks({ limit }) {
             lovedAt: entry.created ?? null,
         }));
 
-    return { link: TRACK_LINK, items };
+    return { link: LASTFM_LINK, items };
 }

@@ -222,8 +222,6 @@ function render({ config, posts, status }) {
     if (config.mastodon_url) out.push(linkRow("mastodon", config.mastodon_url));
     if (config.bluesky_url) out.push(linkRow("bluesky", config.bluesky_url));
     if (config.omglol_url) out.push(linkRow("omg.lol", config.omglol_url));
-    if (config.listenbrainz_url)
-        out.push(linkRow("listenbrainz", config.listenbrainz_url));
     if (config.lastfm_url) out.push(linkRow("last.fm", config.lastfm_url));
     if (config.github_username)
         out.push(

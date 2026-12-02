@@ -4,7 +4,6 @@ import {
     COVER_PLACEHOLDER_URL,
     escapeHtml,
     fetchMusic,
-    sourceLinkHTML,
 } from "./music-utils";
 
 // Config
@@ -241,8 +240,6 @@ function updateLastModifiedNotice(mostRecentTrack) {
     }
 }
 
-let trackLink = null; // { name, icon } of the site track URLs point to
-
 // Function to display loved tracks
 function displayLovedTracks() {
     // Get current page from URL
@@ -266,7 +263,6 @@ function displayLovedTracks() {
 
             // Get the list of tracks from the JSON response
             allTracks = data.items ?? [];
-            trackLink = data.link ?? null;
 
             // Update the "last updated" notice with the most recent track's date
             if (allTracks.length > 0) {
@@ -291,16 +287,11 @@ function displayLovedTracks() {
         });
 }
 
-// Build streaming service links (Apple Music, Spotify, track page)
+// Build streaming service links (Apple Music, Spotify)
 function buildStreamingLinksHTML(track) {
     const artistName = track.artist;
     const trackTitle = track.title;
     const appleMusicUrl = escapeHtml(track.appleMusicUrl);
-    const sourceLink = sourceLinkHTML(
-        track.url,
-        trackLink,
-        "btn btn-primary btn-sm mb-2 mb-lg-0"
-    );
     const spotifyUrl = `https://open.spotify.com/search/${encodeURIComponent(`${artistName} ${trackTitle}`)}`;
 
     return `
@@ -309,7 +300,6 @@ function buildStreamingLinksHTML(track) {
                       <li class="list-inline-item">
                         <a class="btn btn-primary btn-sm mb-2 mb-lg-0" href="${spotifyUrl}" target="_blank" rel="noopener"><i class="fa-brands fa-spotify" aria-hidden="true"></i> Abrir en Spotify</a>
                       </li>
-                      ${sourceLink ? `<li class="list-inline-item">${sourceLink}</li>` : ""}
                     </ul>`;
 }
 
@@ -327,7 +317,7 @@ function renderPaginatedTracks() {
             const artistName = escapeHtml(track.artist);
             const trackTitle = escapeHtml(track.title);
             const trackUrl = escapeHtml(
-                track.url || track.appleMusicUrl || "#"
+                track.appleMusicUrl || track.url || "#"
             );
             const previewUrl = escapeHtml(track.previewUrl || "");
 

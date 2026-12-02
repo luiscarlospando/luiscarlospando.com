@@ -8,6 +8,24 @@ permalink: /changelog/
 
 <p class="text-center">Todos los cambios a mi sitio se documentan en este archivo. Este proyecto sigue el formato [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).</p>
 
+## [`v2.83.0`](https://github.com/luiscarlospando/luiscarlospando.com/compare/v2.82.0...v2.83.0) - 2026-12-01
+
+- Limpiar implementación de Last.fm [`5ff5fbe`](https://github.com/luiscarlospando/luiscarlospando.com/commit/5ff5fbe429a7ae48f892e868d7b560a6d575943c)
+- Migrar integración de música a ListenBrainz [`07f410e`](https://github.com/luiscarlospando/luiscarlospando.com/commit/07f410e966d8d3dd5f84fe210008acac9adfaf17)
+- Archivar /now del 31-10-2026 [`67c315f`](https://github.com/luiscarlospando/luiscarlospando.com/commit/67c315f42903c3e426b0e9ba8730bd0a644b7a50)
+- Usar Last.fm como destino de links de música y quitar perfil de ListenBrainz [`68d496f`](https://github.com/luiscarlospando/luiscarlospando.com/commit/68d496ff1ac981ac75e35b60dcd8563b5fd1a17f)
+- Actualizar CHANGELOG [`5556dd4`](https://github.com/luiscarlospando/luiscarlospando.com/commit/5556dd49c9ab5bb0004f0a43a74eb91d160ca744)
+- Actualizar /uses [`f5ade51`](https://github.com/luiscarlospando/luiscarlospando.com/commit/f5ade5119fb5cc2d91e6a8aa6c4f888d3030bc41)
+- Actualizar badges [`892a26a`](https://github.com/luiscarlospando/luiscarlospando.com/commit/892a26a708120d3ca4f6fbb0c5545fe3516d0dfa)
+- Agregar curl [`36bbabf`](https://github.com/luiscarlospando/luiscarlospando.com/commit/36bbabf606fe2cab8deece4cc52aaa0bca12b65b)
+- Agregar Jamcast al [`fcaa6d4`](https://github.com/luiscarlospando/luiscarlospando.com/commit/fcaa6d4723e557301b352d019c8c8aa7cb5b43b5)
+- Arreglar tags mal cerrados [`6a31cb6`](https://github.com/luiscarlospando/luiscarlospando.com/commit/6a31cb6a788e899c7334d6b63210f4e9439b0ebd)
+- Actualizar badges [`52c7064`](https://github.com/luiscarlospando/luiscarlospando.com/commit/52c70643c1ad9c2bb8e2a34c9e23aa0c44f7d095)
+- Corregir atributo href [`702c6af`](https://github.com/luiscarlospando/luiscarlospando.com/commit/702c6af7887ff2db2081640090120fe92a0eaa8a)
+- Agregar curl [`ca5f33b`](https://github.com/luiscarlospando/luiscarlospando.com/commit/ca5f33bb06ec8367e45e14cb17e1a30e5031e009)
+- Add fediverse meta tag to header [`0d75d20`](https://github.com/luiscarlospando/luiscarlospando.com/commit/0d75d206d2d61050c667117b470ab96217ac1fec)
+- Actualizar /cv [`b8481cb`](https://github.com/luiscarlospando/luiscarlospando.com/commit/b8481cb86b7fa5e32ece5bab0609e071dca941c8)
+
 ## [`v2.82.0`](https://github.com/luiscarlospando/luiscarlospando.com/compare/v2.81.1...v2.82.0) - 2026-11-11
 
 - Quitar archivos vendor órfanos [`6c2b829`](https://github.com/luiscarlospando/luiscarlospando.com/commit/6c2b8291d08b3aaa3247220e903683cd2d817245)

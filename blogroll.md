@@ -5,7 +5,7 @@ description: Estos son los blogs y sitios que sigo, ordenados alfabéticamente p
 image: /assets/images/logo.png
 tags: [blogroll, blogrolls]
 permalink: /blogroll/
-last-modified-at: <span id="last-updated-at">2026-11-10 10:32:00</span>
+last-modified-at: <span id="last-updated-at">2026-12-01 21:17:26</span>
 ---
 
 <div class="card last-updated my-3 text-center">
@@ -216,6 +216,7 @@ Podcasts que escucho actualmente.
 |--------|-----|-----|
 | Comfort Zone | [macstories.net/comfort-zone](https://www.macstories.net/comfort-zone/){:target="_blank" rel="noopener"} | [<i class="fa-solid fa-square-rss"></i>](https://feeds.libsyn.com/531557/rss){:target="_blank" rel="noopener" .rss-link} |
 | DramaMex | [sonoromedia.com/podcasts/dramamex](https://sonoromedia.com/podcasts/dramamex){:target="_blank" rel="noopener"} | |
+| Jamcast | [podcasts.apple.com/podcast/jamcast](https://podcasts.apple.com/us/podcast/jamcast/id1857076567){:target="_blank" rel="noopener"} | [<i class="fa-solid fa-square-rss"></i>](https://feeds.simplecast.com/tZV_wa9J){:target="_blank" rel="noopener" .rss-link} |
 | Platicando con Rolman y Artemio | [youtube.com/@ArtemioUrbina/podcasts](https://youtube.com/playlist?list=PLBG1h7BR7fLaUyhwNWJCxdy6bSU6k79t2&si=N1I9_5OWXDvDMrLM){:target="_blank" rel="noopener"} | [<i class="fa-solid fa-square-rss"></i>](https://anchor.fm/s/43a9467c/podcast/rss){:target="_blank" rel="noopener" .rss-link} |
 | The First Ever Podcast | [the-first-ever-podcast.libsyn.com](https://the-first-ever-podcast.libsyn.com/){:target="_blank" rel="noopener"} | [<i class="fa-solid fa-square-rss"></i>](https://feeds.libsyn.com/342104/rss){:target="_blank" rel="noopener" .rss-link} |
 | Vinilandia | [youtube.com/@Vinilandiapodcast](https://www.youtube.com/@Vinilandiapodcast){:target="_blank" rel="noopener"} | [<i class="fa-solid fa-square-rss"></i>](https://anchor.fm/s/f6f556e4/podcast/rss){:target="_blank" rel="noopener" .rss-link} |

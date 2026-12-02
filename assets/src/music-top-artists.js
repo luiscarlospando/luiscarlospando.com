@@ -30,9 +30,12 @@ async function displayTopArtists() {
 
     try {
         const artists = await getTopArtists();
-        list.innerHTML = artists.map(artistHTML).join("");
+        list.innerHTML = artists.length
+            ? artists.map(artistHTML).join("")
+            : `<li class="text-muted"><em>Todavía no hay suficientes datos de este mes. Vuelve en unos días. 🎧</em></li>`;
     } catch (error) {
         console.error("Error al obtener top artistas:", error);
+        list.innerHTML = `<li class="text-muted"><em>No se pudo cargar la información.</em></li>`;
     }
 }
 

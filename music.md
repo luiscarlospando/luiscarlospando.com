@@ -1,9 +1,9 @@
 ---
 layout: page
 title: Qué estoy escuchando
-description: Estos son los 18 álbumes que más he escuchado en los últimos 30 días (vía Last.fm).
+description: Estos son los álbumes que más he escuchado últimamente (vía ListenBrainz).
 image: /assets/images/logo.png
-tags: [music, música, most-listened, most-listened-albums, álbumes-más-escuchados, last.fm]
+tags: [music, música, most-listened, most-listened-albums, álbumes-más-escuchados, listenbrainz, last.fm]
 permalink: /music/
 ---
 
@@ -26,6 +26,11 @@ permalink: /music/
     <li class="list-inline-item">
         <a class="btn btn-primary btn-sm" href="{{ site.apple_music_url}}" target="_blank" rel="me noopener noreferrer">
           <i class="fa-brands fa-apple"></i> Mi perfil en Apple Music
+        </a>
+    </li>
+    <li class="list-inline-item">
+        <a class="btn btn-primary btn-sm" href="{{ site.listenbrainz_url }}" target="_blank" rel="me noopener noreferrer">
+          <i class="fa-solid fa-headphones"></i> Mi perfil en ListenBrainz
         </a>
     </li>
     <li class="list-inline-item">

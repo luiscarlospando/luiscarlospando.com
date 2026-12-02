@@ -1,5 +1,6 @@
-// RSS feed for Last.fm loved tracks, built on top of the already-enriched
-// /api/lastfmLovedTracks response (album art + iTunes preview).
+// RSS feed of loved tracks, built on top of the already-enriched (and
+// edge-cached) /api/music/loved response (cover art + iTunes preview).
+// Public URL — keep it stable, it has subscribers.
 
 function escapeXml(value = "") {
     return String(value)
@@ -10,8 +11,8 @@ function escapeXml(value = "") {
         .replace(/'/g, "&apos;");
 }
 
-function toRfc822(uts) {
-    return new Date(Number(uts) * 1000).toUTCString();
+function toRfc822(unixSeconds) {
+    return new Date(Number(unixSeconds) * 1000).toUTCString();
 }
 
 export default async function handler(req, res) {
@@ -20,50 +21,38 @@ export default async function handler(req, res) {
     const PAGE_URL = `${SITE_URL}/music/loved-tracks/`;
 
     try {
-        const response = await fetch(`${SITE_URL}/api/lastfmLovedTracks`);
+        const response = await fetch(`${SITE_URL}/api/music/loved`);
         if (!response.ok) {
             throw new Error(`Upstream error: ${response.status}`);
         }
 
         const data = await response.json();
-        const tracks = data.lovedtracks?.track || [];
+        const tracks = data.items || [];
+        const providerName = data.provider?.name || "ListenBrainz";
 
         const items = tracks
             .map((track) => {
-                const artist = track.artist?.name || "";
-                const title = track.name || "";
+                const label = `${track.artist} — ${track.title}`;
                 const link = track.url || PAGE_URL;
-                const uts = track.date?.uts;
-                const guid = `${link}${uts ? `#${uts}` : ""}`;
-
-                const hasRealImage = (track.image || []).some(
-                    (img) =>
-                        img["#text"] &&
-                        !img["#text"].includes(
-                            "2a96cbd8b46e442fc41c2b86b821562f"
-                        )
-                );
-                const albumArt = hasRealImage
-                    ? track.image[3]?.["#text"]
-                    : null;
+                const guid = `${track.mbid || link}${track.lovedAt ? `#${track.lovedAt}` : ""}`;
 
                 const descriptionParts = [];
-                if (albumArt) {
+                if (track.image) {
                     descriptionParts.push(
-                        `<img src="${escapeXml(albumArt)}" alt="${escapeXml(artist)} - ${escapeXml(title)}" />`
+                        `<img src="${escapeXml(track.image)}" alt="${escapeXml(label)}" />`
                     );
                 }
-                descriptionParts.push(`${escapeXml(artist)} — ${escapeXml(title)}`);
+                descriptionParts.push(escapeXml(label));
 
-                const enclosure = track.preview_url
-                    ? `\n      <enclosure url="${escapeXml(track.preview_url)}" type="audio/mp4" />`
+                const enclosure = track.previewUrl
+                    ? `\n      <enclosure url="${escapeXml(track.previewUrl)}" type="audio/mp4" />`
                     : "";
 
                 return `
     <item>
-      <title>${escapeXml(`${artist} — ${title}`)}</title>
+      <title>${escapeXml(label)}</title>
       <link>${escapeXml(link)}</link>
-      <guid isPermaLink="false">${escapeXml(guid)}</guid>${uts ? `\n      <pubDate>${toRfc822(uts)}</pubDate>` : ""}
+      <guid isPermaLink="false">${escapeXml(guid)}</guid>${track.lovedAt ? `\n      <pubDate>${toRfc822(track.lovedAt)}</pubDate>` : ""}
       <description><![CDATA[${descriptionParts.join("<br/>")}]]></description>${enclosure}
     </item>`;
             })
@@ -75,7 +64,7 @@ export default async function handler(req, res) {
     <title>Luis Carlos Pando - Canciones favoritas</title>
     <link>${PAGE_URL}</link>
     <atom:link href="${FEED_URL}" rel="self" type="application/rss+xml" />
-    <description>Canciones que le he dado &quot;love&quot; en Last.fm.</description>
+    <description>Canciones que le he dado &quot;love&quot; en ${escapeXml(providerName)}.</description>
     <language>es</language>
     <ttl>60</ttl>${items}
   </channel>
@@ -89,6 +78,7 @@ export default async function handler(req, res) {
         return res.status(200).send(rss);
     } catch (error) {
         console.error("Error generating loved tracks RSS feed:", error);
+        res.setHeader("Cache-Control", "no-store");
         return res.status(500).send("Error generating RSS feed");
     }
 }

@@ -1,9 +1,9 @@
-import { getAlbumByIndex } from "./lastfm-albums-fetch";
+import { getAlbumByIndex, getAlbumLink } from "./music-top-albums";
 import {
     COVER_PLACEHOLDER_URL,
     escapeHtml,
-    getLastfmImage,
-} from "./lastfm-utils";
+    sourceLinkHTML,
+} from "./music-utils";
 
 // Helper functions for nav container visibility
 function hideNavContainer() {
@@ -194,30 +194,27 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 });
 
-// Album modal — populated with data from lastfm-albums-fetch.js
+// Album modal — populated with data from music-top-albums.js
 function buildAlbumStreamingLinksHTML(album) {
-    const artistName = album.artist.name;
-    const albumTitle = album.name;
+    const artistName = album.artist;
+    const albumTitle = album.title;
     const spotifyUrl = `https://open.spotify.com/search/${encodeURIComponent(`${artistName} ${albumTitle}`)}`;
 
     return `
-        ${album.apple_music_url ? `<li><a class="btn btn-primary btn-sm" href="${escapeHtml(album.apple_music_url)}" target="_blank" rel="noopener"><i class="fa-brands fa-apple" aria-hidden="true"></i> Abrir en Apple Music</a></li>` : ""}
+        ${album.appleMusicUrl ? `<li><a class="btn btn-primary btn-sm" href="${escapeHtml(album.appleMusicUrl)}" target="_blank" rel="noopener"><i class="fa-brands fa-apple" aria-hidden="true"></i> Abrir en Apple Music</a></li>` : ""}
         <li>
           <a class="btn btn-primary btn-sm" href="${spotifyUrl}" target="_blank" rel="noopener"><i class="fa-brands fa-spotify" aria-hidden="true"></i> Abrir en Spotify</a>
         </li>
-        <li>
-          <a class="btn btn-primary btn-sm" href="${escapeHtml(album.url)}" target="_blank" rel="noopener"><i class="fa-brands fa-lastfm" aria-hidden="true"></i> Abrir en Last.fm</a>
-        </li>`;
+        ${album.url ? `<li>${sourceLinkHTML(album.url, getAlbumLink())}</li>` : ""}`;
 }
 
 function openAlbumModal(index) {
     const album = getAlbumByIndex(index);
     if (!album) return;
 
-    const artistName = album.artist.name;
-    const albumTitle = album.name;
-    const finalImageUrl =
-        getLastfmImage(album.image, 3) || COVER_PLACEHOLDER_URL;
+    const artistName = album.artist;
+    const albumTitle = album.title;
+    const finalImageUrl = album.image || COVER_PLACEHOLDER_URL;
 
     document.getElementById("albumModalLabel").textContent = albumTitle;
     document.getElementById("albumModalArtist").textContent = artistName;
@@ -248,9 +245,9 @@ function setupAlbumClickHandlers() {
     });
 }
 
-// Album covers render asynchronously after the Last.fm fetch resolves,
-// so wait for lastfm-albums-fetch.js to signal the grid is in the DOM.
-document.addEventListener("lastfmAlbumsRendered", setupAlbumClickHandlers);
+// Album covers render asynchronously after the fetch resolves,
+// so wait for music-top-albums.js to signal the grid is in the DOM.
+document.addEventListener("musicAlbumsRendered", setupAlbumClickHandlers);
 
 // #stuff-i-like modal
 /*

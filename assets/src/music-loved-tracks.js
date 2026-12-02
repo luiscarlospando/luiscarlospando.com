@@ -1,11 +1,11 @@
-// Most recent loved tracks from Last.fm
+// Most recent loved tracks (/music/loved-tracks/), data from /api/music/loved.
 
 import {
     COVER_PLACEHOLDER_URL,
     escapeHtml,
-    fetchLastfm,
-    getLastfmImage,
-} from "./lastfm-utils";
+    fetchMusic,
+    sourceLinkHTML,
+} from "./music-utils";
 
 // Config
 const ITEMS_PER_PAGE = 20; // items per page for pagination
@@ -184,7 +184,7 @@ function setupAlbumArtworkClickHandlers() {
                 });
             }
         }
-        // If no audio element, leave the link as-is (goes to Last.fm)
+        // If no audio element, leave the link as-is (goes to the track page)
     });
 }
 
@@ -228,8 +228,8 @@ function formatDate(timestamp) {
 function updateLastModifiedNotice(mostRecentTrack) {
     const lastUpdatedElement = document.getElementById("last-updated-at");
 
-    if (lastUpdatedElement && mostRecentTrack && mostRecentTrack.date) {
-        const timestamp = mostRecentTrack.date.uts;
+    if (lastUpdatedElement && mostRecentTrack?.lovedAt) {
+        const timestamp = mostRecentTrack.lovedAt;
         const formattedDate = formatDate(timestamp);
 
         // Insert just the plain date string
@@ -241,8 +241,10 @@ function updateLastModifiedNotice(mostRecentTrack) {
     }
 }
 
-// Function to display Last.fm loved tracks
-function displayLastFmLovedTracks() {
+let trackLink = null; // { name, icon } of the site track URLs point to
+
+// Function to display loved tracks
+function displayLovedTracks() {
     // Get current page from URL
     currentPage = getPageFromURL();
 
@@ -258,12 +260,13 @@ function displayLastFmLovedTracks() {
             <i class="fas fa-spinner fa-spin" aria-hidden="true"></i> Cargando canciones favoritas...
         </li>`;
 
-    fetchLastfm("lastfmLovedTracks")
+    fetchMusic("loved")
         .then((data) => {
             console.log("✅ #loved-tracks exists in DOM. Loading tracks...");
 
             // Get the list of tracks from the JSON response
-            allTracks = data.lovedtracks?.track ?? [];
+            allTracks = data.items ?? [];
+            trackLink = data.link ?? null;
 
             // Update the "last updated" notice with the most recent track's date
             if (allTracks.length > 0) {
@@ -283,28 +286,30 @@ function displayLastFmLovedTracks() {
             setupAlbumArtworkClickHandlers();
         })
         .catch((error) => {
-            console.error("Error fetching data from Last.fm:", error);
+            console.error("Error al obtener canciones favoritas:", error);
             container.innerHTML = `<li>No se pudieron cargar las canciones. Por favor, actualiza la página.</li>`;
         });
 }
 
-// Build streaming service links (Apple Music, Spotify, Last.fm)
+// Build streaming service links (Apple Music, Spotify, track page)
 function buildStreamingLinksHTML(track) {
-    const artistName = track.artist.name;
-    const trackTitle = track.name;
-    const appleMusicUrl = escapeHtml(track.apple_music_url);
-    const lastfmUrl = escapeHtml(track.url);
+    const artistName = track.artist;
+    const trackTitle = track.title;
+    const appleMusicUrl = escapeHtml(track.appleMusicUrl);
+    const sourceLink = sourceLinkHTML(
+        track.url,
+        trackLink,
+        "btn btn-primary btn-sm mb-2 mb-lg-0"
+    );
     const spotifyUrl = `https://open.spotify.com/search/${encodeURIComponent(`${artistName} ${trackTitle}`)}`;
 
     return `
                     <ul class="list-inline mb-0">
-                      ${track.apple_music_url ? `<li class="list-inline-item"><a class="btn btn-primary btn-sm mb-2 mb-lg-0" href="${appleMusicUrl}" target="_blank" rel="noopener"><i class="fa-brands fa-apple" aria-hidden="true"></i> Abrir en Apple Music</a></li>` : ""}
+                      ${track.appleMusicUrl ? `<li class="list-inline-item"><a class="btn btn-primary btn-sm mb-2 mb-lg-0" href="${appleMusicUrl}" target="_blank" rel="noopener"><i class="fa-brands fa-apple" aria-hidden="true"></i> Abrir en Apple Music</a></li>` : ""}
                       <li class="list-inline-item">
                         <a class="btn btn-primary btn-sm mb-2 mb-lg-0" href="${spotifyUrl}" target="_blank" rel="noopener"><i class="fa-brands fa-spotify" aria-hidden="true"></i> Abrir en Spotify</a>
                       </li>
-                      <li class="list-inline-item">
-                        <a class="btn btn-primary btn-sm mb-2 mb-lg-0" href="${lastfmUrl}" target="_blank" rel="noopener"><i class="fa-brands fa-lastfm" aria-hidden="true"></i> Abrir en Last.fm</a>
-                      </li>
+                      ${sourceLink ? `<li class="list-inline-item">${sourceLink}</li>` : ""}
                     </ul>`;
 }
 
@@ -319,14 +324,16 @@ function renderPaginatedTracks() {
 
     list.innerHTML = tracks
         .map((track, index) => {
-            const artistName = escapeHtml(track.artist.name);
-            const trackTitle = escapeHtml(track.name);
-            const trackUrl = escapeHtml(track.url);
-            const previewUrl = escapeHtml(track.preview_url || "");
+            const artistName = escapeHtml(track.artist);
+            const trackTitle = escapeHtml(track.title);
+            const trackUrl = escapeHtml(
+                track.url || track.appleMusicUrl || "#"
+            );
+            const previewUrl = escapeHtml(track.previewUrl || "");
 
-            // Extralarge image (index 3), or placeholder if missing
+            // Cover art, or placeholder if missing
             const finalImageUrl = escapeHtml(
-                getLastfmImage(track.image, 3) || COVER_PLACEHOLDER_URL
+                track.image || COVER_PLACEHOLDER_URL
             );
 
             // Use lazy loading for images - load immediately for first 3 items, lazy load the rest
@@ -509,6 +516,6 @@ window.addEventListener("popstate", (event) => {
 document.addEventListener("DOMContentLoaded", () => {
     // Only run if container exists
     if (document.getElementById("loved-tracks")) {
-        displayLastFmLovedTracks();
+        displayLovedTracks();
     }
 });

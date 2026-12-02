@@ -1,22 +1,23 @@
-// Top albums from Last.fm in the past month
+// Top albums of the month (/music), data from /api/music/top-albums.
+// The #lastfm-albums-grid ID is kept from the Last.fm era (SCSS + music.md).
 
-import {
-    COVER_PLACEHOLDER_URL,
-    escapeHtml,
-    fetchLastfm,
-    getLastfmImage,
-} from "./lastfm-utils";
+import { COVER_PLACEHOLDER_URL, escapeHtml, fetchMusic } from "./music-utils";
 
 let allAlbums = [];
+let albumLink = null;
 
-// Accessor used by modals.js to populate the album modal without
-// duplicating Last.fm's data shape outside this file.
+// Accessors used by modals.js to populate the album modal.
 export function getAlbumByIndex(index) {
     return allAlbums[index];
 }
 
-// Function to display Last.fm top albums
-function displayLastFmTopAlbums() {
+// { name, icon } of the site item URLs point to (e.g. ListenBrainz)
+export function getAlbumLink() {
+    return albumLink;
+}
+
+// Function to display top albums
+function displayTopAlbums() {
     const container = document.getElementById("lastfm-albums-grid");
     if (!container) {
         console.log("❌ #lastfm-albums-grid does not exist in DOM");
@@ -29,31 +30,37 @@ function displayLastFmTopAlbums() {
             <i class="fas fa-spinner fa-spin"></i> Cargando álbumes...
         </div>`;
 
-    fetchLastfm("lastfmTopAlbums")
+    fetchMusic("top-albums")
         .then((data) => {
             console.log(
                 "✅ #lastfm-albums-grid exists in DOM. Loading albums..."
             );
 
             // Get the list of albums from the JSON response
-            allAlbums = data.topalbums?.album ?? [];
+            allAlbums = data.items ?? [];
+            albumLink = data.link ?? null;
 
             // Clear container
             container.innerHTML = "";
+
+            if (allAlbums.length === 0) {
+                container.innerHTML = `
+                <div class="col-12 text-center py-5">
+                    <p>Todavía no hay suficientes datos de este mes. Vuelve en unos días. 🎧</p>
+                </div>`;
+                return;
+            }
 
             // Create a document fragment for better performance
             const fragment = document.createDocumentFragment();
 
             // Iterate over each album to build the HTML
             allAlbums.forEach((album, index) => {
-                const artistName = album.artist.name;
-                const albumTitle = album.name;
-                // Index 3 is 'extralarge', which is ideal for the grid.
-                const fullTitle = escapeHtml(`${artistName} - ${albumTitle}`);
+                const fullTitle = escapeHtml(`${album.artist} - ${album.title}`);
 
                 // Use placeholder if album art URL is empty
                 const finalImageUrl = escapeHtml(
-                    getLastfmImage(album.image, 3) || COVER_PLACEHOLDER_URL
+                    album.image || COVER_PLACEHOLDER_URL
                 );
 
                 // Load first 6 images immediately, lazy load the rest
@@ -98,7 +105,7 @@ function displayLastFmTopAlbums() {
 
             // Let modals.js know the album triggers are in the DOM so it
             // can wire up the album modal (all modal logic lives there).
-            document.dispatchEvent(new CustomEvent("lastfmAlbumsRendered"));
+            document.dispatchEvent(new CustomEvent("musicAlbumsRendered"));
 
             // Use requestIdleCallback for tooltip initialization to not block rendering
             if ("requestIdleCallback" in window) {
@@ -113,7 +120,7 @@ function displayLastFmTopAlbums() {
             }
         })
         .catch((error) => {
-            console.error("Error fetching data from Last.fm:", error);
+            console.error("Error al obtener top álbumes:", error);
             container.innerHTML = `
                 <div class="col-12 text-center py-5">
                     <p>No se pudieron cargar los álbumes. Por favor, actualiza la página.</p>
@@ -132,6 +139,6 @@ function initializeAlbumsTooltips() {
 document.addEventListener("DOMContentLoaded", () => {
     // Only run if container exists
     if (document.getElementById("lastfm-albums-grid")) {
-        displayLastFmTopAlbums();
+        displayTopAlbums();
     }
 });

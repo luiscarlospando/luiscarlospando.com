@@ -1,50 +1,44 @@
-// Shared helpers for the Last.fm serverless functions.
-// Files under api/_lib are not exposed as Vercel functions (underscore prefix).
+// Last.fm provider.
 //
-// Note: since 2026-12-01 every non-scrobbling Last.fm API method requires the
-// API key owner to have an active Last.fm Pro subscription (error 33).
+// Since 2026-12-01 every non-scrobbling Last.fm API method requires the API
+// key owner to have an active Last.fm Pro subscription (error 33). Kept so the
+// site can switch back with MUSIC_PROVIDER=lastfm (see api/_lib/music.js).
+//
+// The lower-level exports (lastfmRequest, LASTFM_USERNAME and the re-exported
+// HTTP helpers) are still used by the legacy api/lastfm*.js endpoints.
+
+import { UpstreamError, mapWithConcurrency } from "./http.js";
+
+export {
+    handlePreflight,
+    mapWithConcurrency,
+    searchItunes,
+    sendError,
+} from "./http.js";
 
 export const LASTFM_USERNAME = "luiscarlospando";
+
+export const PROVIDER = {
+    id: "lastfm",
+    name: "Last.fm",
+    profileUrl: `https://www.last.fm/user/${LASTFM_USERNAME}`,
+};
+
+const LINK = { name: "Last.fm", icon: "fa-brands fa-lastfm" };
 
 const LASTFM_API_ROOT = "https://ws.audioscrobbler.com/2.0/";
 const USER_AGENT = "luiscarlospando.com (Vercel Function)";
 
-export class LastfmError extends Error {
-    constructor(message, status = 502, details = null) {
-        super(message);
-        this.name = "LastfmError";
-        this.status = status;
-        this.details = details;
-    }
-}
-
-// Handles CORS + preflight and restricts methods to GET.
-// Returns true when the request was fully handled and the caller must stop.
-export function handlePreflight(req, res) {
-    res.setHeader("Access-Control-Allow-Origin", "*");
-    res.setHeader("Access-Control-Allow-Methods", "GET, OPTIONS");
-    res.setHeader("Access-Control-Allow-Headers", "Content-Type");
-
-    if (req.method === "OPTIONS") {
-        res.status(204).end();
-        return true;
-    }
-
-    if (req.method !== "GET") {
-        res.status(405).json({ error: "Method Not Allowed" });
-        return true;
-    }
-
-    return false;
-}
+// Hash of Last.fm's grey star placeholder image (returned when there's no art)
+const PLACEHOLDER_HASH = "2a96cbd8b46e442fc41c2b86b821562f";
 
 // Calls a Last.fm API method and returns the parsed JSON body.
-// Throws LastfmError on missing key, HTTP errors and Last.fm-level errors
+// Throws UpstreamError on missing key, HTTP errors and Last.fm-level errors
 // (Last.fm sometimes reports errors in the JSON body as { error, message }).
 export async function lastfmRequest(method, params = {}) {
     const apiKey = process.env.LASTFM_API_KEY;
     if (!apiKey) {
-        throw new LastfmError(
+        throw new UpstreamError(
             "Server misconfiguration: Missing Last.fm API key",
             500
         );
@@ -71,7 +65,7 @@ export async function lastfmRequest(method, params = {}) {
     }
 
     if (!response.ok || !data || data.error) {
-        throw new LastfmError(
+        throw new UpstreamError(
             "Failed to fetch data from Last.fm",
             response.ok ? 502 : response.status,
             data ?? text
@@ -81,59 +75,117 @@ export async function lastfmRequest(method, params = {}) {
     return data;
 }
 
-// Looks up a song/album on the iTunes Search API.
-// Returns the first result or null. Never throws.
-export async function searchItunes(term, entity) {
-    try {
-        const url = new URL("https://itunes.apple.com/search");
-        url.searchParams.set("term", term);
-        url.searchParams.set("entity", entity);
-        url.searchParams.set("limit", "1");
+// ---------- Normalized API (same shape as listenbrainz.js) ----------
 
-        const response = await fetch(url);
-        if (!response.ok) return null;
-
-        const data = await response.json();
-        return data.results?.[0] ?? null;
-    } catch (error) {
-        console.error(`iTunes lookup failed for "${term}":`, error.message);
-        return null;
-    }
+function toArray(value) {
+    if (!value) return [];
+    return Array.isArray(value) ? value : [value];
 }
 
-// Like Promise.all(items.map(fn)) but with at most `limit` calls in flight,
-// so enrichment doesn't burst hundreds of requests at Last.fm / iTunes.
-export async function mapWithConcurrency(items, limit, fn) {
-    const results = new Array(items.length);
-    let next = 0;
+// Last.fm image arrays go small → extralarge; use extralarge (index 3).
+function pickImage(images) {
+    const url = images?.[3]?.["#text"];
+    return url && !url.includes(PLACEHOLDER_HASH) ? url : null;
+}
 
-    async function worker() {
-        while (next < items.length) {
-            const index = next++;
-            results[index] = await fn(items[index], index);
+export async function getNowPlaying() {
+    const data = await lastfmRequest("user.getrecenttracks", {
+        user: LASTFM_USERNAME,
+        limit: 1,
+    });
+    const track = toArray(data.recenttracks?.track)[0];
+    if (!track) return { track: null, link: LINK };
+
+    return {
+        link: LINK,
+        track: {
+            title: track.name,
+            artist: track.artist?.["#text"] ?? "",
+            album: track.album?.["#text"] || null,
+            url: track.url ?? null,
+            image: pickImage(track.image),
+            nowPlaying: track["@attr"]?.nowplaying === "true",
+            playedAt: track.date?.uts ? Number(track.date.uts) : null,
+        },
+    };
+}
+
+export async function getTopArtists({ limit }) {
+    const data = await lastfmRequest("user.gettopartists", {
+        user: LASTFM_USERNAME,
+        period: "1month",
+        limit,
+    });
+
+    return {
+        range: "last_30_days",
+        link: LINK,
+        items: toArray(data.topartists?.artist).map((artist) => ({
+            name: artist.name,
+            url: artist.url ?? null,
+            playCount: Number(artist.playcount) || null,
+            mbid: artist.mbid || null,
+        })),
+    };
+}
+
+export async function getTopAlbums({ limit }) {
+    const data = await lastfmRequest("user.gettopalbums", {
+        user: LASTFM_USERNAME,
+        period: "1month",
+        limit,
+    });
+
+    return {
+        range: "last_30_days",
+        link: LINK,
+        items: toArray(data.topalbums?.album).map((album) => ({
+            title: album.name,
+            artist: album.artist?.name ?? "",
+            url: album.url ?? null,
+            image: pickImage(album.image),
+            playCount: Number(album.playcount) || null,
+            mbid: album.mbid || null,
+        })),
+    };
+}
+
+export async function getLovedTracks({ limit }) {
+    const data = await lastfmRequest("user.getlovedtracks", {
+        user: LASTFM_USERNAME,
+        limit,
+    });
+
+    const tracks = toArray(data.lovedtracks?.track);
+
+    // user.getlovedtracks has no album art; track.getInfo does.
+    const items = await mapWithConcurrency(tracks, 4, async (track) => {
+        let image = pickImage(track.image);
+        let album = null;
+        try {
+            const info = await lastfmRequest("track.getInfo", {
+                artist: track.artist.name,
+                track: track.name,
+            });
+            image = pickImage(info.track?.album?.image) ?? image;
+            album = info.track?.album?.title ?? null;
+        } catch (error) {
+            console.error(
+                `track.getInfo failed for ${track.name}:`,
+                error.message
+            );
         }
-    }
 
-    const workers = Array.from(
-        { length: Math.min(limit, items.length) },
-        worker
-    );
-    await Promise.all(workers);
-    return results;
-}
+        return {
+            title: track.name,
+            artist: track.artist?.name ?? "",
+            album,
+            url: track.url ?? null,
+            image,
+            lovedAt: track.date?.uts ? Number(track.date.uts) : null,
+            mbid: track.mbid || null,
+        };
+    });
 
-// Sends a LastfmError (or any error) as JSON without caching it at the edge.
-export function sendError(res, error, context) {
-    console.error(`${context}:`, error);
-    res.setHeader("Cache-Control", "no-store");
-
-    if (error instanceof LastfmError) {
-        return res
-            .status(error.status)
-            .json({ error: error.message, details: error.details });
-    }
-
-    return res
-        .status(500)
-        .json({ error: "Internal Server Error", details: error.message });
+    return { link: LINK, items };
 }

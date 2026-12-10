@@ -238,6 +238,13 @@ Ver mis álbumes más escuchados de los últimos 30 días
           </a>
           <span class="badge badge-success ml-2 pulse-subtle position-relative d-none" style="top: 0.7rem; left: 1.8rem;">Nuevo</span>
         </li>
+        <li class="mb-2">
+          <a href="/neatpet/" class="hub-link d-flex align-items-center"
+             data-toggle="tooltip" data-placement="top"
+             title="Conoce a Mijo, mi mascota virtual">
+            <i class="fa-solid fa-paw mr-2"></i> <span>NeatPet</span>
+          </a>
+        </li>
         <li>
           <a href="/chat/" class="hub-link d-flex align-items-center"
              data-toggle="tooltip" data-placement="top"

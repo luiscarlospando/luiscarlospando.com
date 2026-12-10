@@ -161,6 +161,12 @@ function Navigation() {
                     text: "Paintbook",
                 },
                 {
+                    id: "neatpet",
+                    url: "https://luiscarlospando.com/neatpet/",
+                    icon: "fa-solid fa-paw",
+                    text: "NeatPet",
+                },
+                {
                     id: "chat",
                     url: "https://luiscarlospando.com/chat/",
                     icon: "fa-solid fa-comment-dots",

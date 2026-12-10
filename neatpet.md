@@ -2,7 +2,7 @@
 layout: page
 title: NeatPet
 description: Un NeatPet es una mascota virtual como los Tamagotchis de antes y conectan al NeatNet. Este es "Mijo", mi propio NeatPet. 🥚
-image: /assets/images/logo.png
+image: /assets/images/neatpet-mijo-2026-12-10-162935.gif
 tags: [neatpet, neatnet, neatnik, tamagotchi, virtual-pet, mascota-virtual]
 permalink: /neatpet/
 ---

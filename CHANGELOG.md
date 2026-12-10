@@ -8,6 +8,16 @@ permalink: /changelog/
 
 <p class="text-center">Todos los cambios a mi sitio se documentan en este archivo. Este proyecto sigue el formato [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).</p>
 
+## [`v2.84.0`](https://github.com/luiscarlospando/luiscarlospando.com/compare/v2.83.0...v2.84.0) - 2026-12-10
+
+- Agregar NeatPet [`edbc2e7`](https://github.com/luiscarlospando/luiscarlospando.com/commit/edbc2e7bf940f8626c3893c006156e1cbff014d5)
+- Actualizar CHANGELOG [`21c538b`](https://github.com/luiscarlospando/luiscarlospando.com/commit/21c538bc19116ef7ba02f3e0486e61ee3ffae334)
+- Usar Last.fm en links de música, quitar perfil de ListenBrainz y mostrar estado vacío en top artistas [`3f58db2`](https://github.com/luiscarlospando/luiscarlospando.com/commit/3f58db20511df170713ad8824d04127cbb83cb81)
+- Deploy v2.84.0 [`5afe78c`](https://github.com/luiscarlospando/luiscarlospando.com/commit/5afe78cc7335710e8a5d644cc8c2b8c1a61dd1d7)
+- Actualizar descripción [`59b0986`](https://github.com/luiscarlospando/luiscarlospando.com/commit/59b098694e9a3870ca5de61e6d3e1ed83b8687bf)
+- Actualizar imagen de /neatpet [`c068e19`](https://github.com/luiscarlospando/luiscarlospando.com/commit/c068e19480b1046c4bcbb8b32b4f94d06e9b3dd1)
+- Deploy v2.83.0 [`da50a30`](https://github.com/luiscarlospando/luiscarlospando.com/commit/da50a300201b1d61ce846bbbc602ad37466303ea)
+
 ## [`v2.83.0`](https://github.com/luiscarlospando/luiscarlospando.com/compare/v2.82.0...v2.83.0) - 2026-12-01
 
 - Limpiar implementación de Last.fm [`5ff5fbe`](https://github.com/luiscarlospando/luiscarlospando.com/commit/5ff5fbe429a7ae48f892e868d7b560a6d575943c)

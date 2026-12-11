@@ -47,6 +47,10 @@ document.addEventListener("DOMContentLoaded", function () {
                     "#modal .modal-body img"
                 );
                 modalImg.setAttribute("src", imgSrc);
+                modalImg.setAttribute(
+                    "alt",
+                    imgElement?.getAttribute("alt") || ""
+                );
             }
         });
     });

@@ -34,7 +34,7 @@
 
                 <div class="e-content">
                     <p class="text-center">
-                        <a href="{{ photo.url }}" target="_blank" rel="noopener" aria-label="Ver foto en tamaño completo">
+                        <a href="{{ photo.url }}" data-toggle="modal" data-target="#modal" aria-label="Ver foto en grande">
                             <img src="{{ photo.full_url }}" class="u-photo rounded img-fluid"{% if photo.width %} width="{{ photo.width }}" height="{{ photo.height }}"{% endif %} alt="{{ photo.alt | escape }}">
                         </a>
                     </p>

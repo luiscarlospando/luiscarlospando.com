@@ -6,13 +6,18 @@
     "devCommand": "bundle exec jekyll serve --port $PORT",
     "redirects": [
         {
-            "source": "/photos/:year(\\d{4})/:path*",
-            "destination": "https://blog.luiscarlospando.com/photos/:year/:path*",
+            "source": "/photos/:path(\\d{4}/.*)",
+            "destination": "https://blog.luiscarlospando.com/photos/:path",
             "permanent": false
         },
         {
-            "source": "/photos/:feed(rss|feed)",
+            "source": "/photos/:feed(rss|feed){/}?",
             "destination": "/photos/feed.xml",
+            "permanent": false
+        },
+        {
+            "source": "/fotos{/}?",
+            "destination": "/photos/",
             "permanent": false
         }
     ],

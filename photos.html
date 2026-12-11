@@ -12,11 +12,20 @@ permalink: /photos/
 
 <p class="text-center">{{ page.description }}</p>
 
-<p class="text-center">
-    <a class="btn btn-primary btn-sm" href="{{ site.photos_feed }}" rel="me">
-        <i class="fa-solid fa-rss"></i> Suscribirse
-    </a>
-</p>
+<div class="text-center">
+    <ul class="list-inline">
+        <li class="list-inline-item">
+            <a class="btn btn-primary btn-sm" href="https://pics.{{ site.domain }}/" rel="alternate">
+                <i class="fa-solid fa-heart"></i> Reflejo en omg.lol
+            </a>
+        </li>
+        <li class="list-inline-item">
+            <a class="btn btn-primary btn-sm" href="{{ site.photos_feed }}" rel="me">
+                <i class="fa-solid fa-rss"></i> Suscribirse
+            </a>
+        </li>
+    </ul>
+</div>
 
 <nav class="photos-years text-center mb-4" aria-label="Ir a un año">
     {% for year in years %}<a href="#{{ year.name }}" data-year="{{ year.name }}">{{ year.name }}</a>{% unless forloop.last %} · {% endunless %}{% endfor %}

@@ -8,7 +8,31 @@ import imagesLoaded from "imagesloaded";
 
 const STORAGE_KEY = "photos-position";
 
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+
+// "hace 3 semanas", con los mismos cortes que human_time_diff() de WordPress
+// para que se lea igual que en los posts del blog. Sin JS queda la fecha.
+const RELATIVE_UNITS = [
+    ["year", 365 * 86400],
+    ["month", 30 * 86400],
+    ["week", 7 * 86400],
+    ["day", 86400],
+    ["hour", 3600],
+    ["minute", 0],
+];
+
+function relativeTime(date) {
+    const seconds = Math.max(0, (Date.now() - date.getTime()) / 1000);
+    const [unit, size] = RELATIVE_UNITS.find(([, min]) => seconds >= min);
+    const amount = Math.max(1, Math.round(seconds / (size || 60)));
+    return new Intl.RelativeTimeFormat("es-MX").format(-amount, unit);
+}
+
 document.addEventListener("DOMContentLoaded", () => {
+    document.querySelectorAll("time[data-relative-time]").forEach((time) => {
+        time.textContent = relativeTime(new Date(time.dateTime));
+    });
+
     const timeline = document.querySelector("#photos-timeline");
     if (!timeline) return;
 
@@ -37,7 +61,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function createYear(year) {
         const heading = document.createElement("h2");
-        heading.className = "year-heading photos-year-heading mb-3";
+        heading.className = "year-heading mb-3";
         heading.id = year;
         heading.textContent = year;
 
@@ -85,11 +109,9 @@ document.addEventListener("DOMContentLoaded", () => {
         if (index >= 0) loadMore(Math.ceil((index + 1) / perPage) * perPage);
     }
 
-    function goToYear(year) {
+    function goToYear(year, behavior) {
         loadUntil(`[data-year="${year}"]`);
-        // "instant": el scroll suave del sitio se queda a medias si las fotos
-        // se están acomodando mientras avanza.
-        document.getElementById(year)?.scrollIntoView({ behavior: "instant" });
+        document.getElementById(year)?.scrollIntoView({ behavior });
     }
 
     // Al volver de una foto (botón atrás o "Regresar a Fotos") se recupera lo
@@ -135,7 +157,7 @@ document.addEventListener("DOMContentLoaded", () => {
         link.addEventListener("click", (event) => {
             event.preventDefault();
             history.replaceState(null, "", link.hash);
-            goToYear(link.dataset.year);
+            goToYear(link.dataset.year, reducedMotion.matches ? "instant" : "smooth");
         });
     });
 
@@ -151,6 +173,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     if (!restorePosition() && /^#\d{4}$/.test(location.hash)) {
-        goToYear(location.hash.slice(1));
+        goToYear(location.hash.slice(1), "instant");
     }
 });

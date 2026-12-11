@@ -5,6 +5,7 @@ module Photos
     enero febrero marzo abril mayo junio
     julio agosto septiembre octubre noviembre diciembre
   ].freeze
+  DAYS = %w[domingo lunes martes miércoles jueves viernes sábado].freeze
   TITLE_LENGTH = 100
   FULL_WIDTH = 1400
 
@@ -38,7 +39,7 @@ module Photos
       return if photos.nil? || photos.empty?
 
       migration = site.data["pics_migration"] || {}
-      photos.each { |photo| decorate(photo, migration[photo["id"]]) }
+      photos.each { |photo| decorate(photo, migration[photo["id"]], site.config["url"]) }
 
       photos.each_with_index do |photo, i|
         newer = i.zero? ? nil : photos[i - 1]
@@ -50,7 +51,7 @@ module Photos
 
     # Adds everything the templates need. Relies on Jekyll having set
     # ENV["TZ"] from site.timezone, so dates are America/Chihuahua local time.
-    def decorate(photo, migrated)
+    def decorate(photo, migrated, site_url)
       time = Time.at(photo["created"].to_i)
       month = MONTHS[time.month - 1]
 
@@ -59,6 +60,8 @@ module Photos
       photo["created_rfc822"] = time.rfc2822
       photo["created_short"] = "#{time.strftime('%d')} #{month[0, 3]}, #{time.year}"
       photo["created_human"] = "#{time.day} #{month} #{time.year}"
+      photo["created_full"] = "#{DAYS[time.wday]}, #{time.day} de #{month} de #{time.year} " \
+                              "a la(s) #{time.strftime('%-l:%M %P')}"
 
       # some.pics has no title field: use the first line of the description
       # when it's short enough, otherwise an excerpt plus the whole text.
@@ -80,11 +83,22 @@ module Photos
       photo["summary"] = summary.length > 200 ? "#{summary[0, 199]}…" : summary
 
       add_image_urls(photo)
+      add_social(photo, migrated, site_url)
 
       # Keep the WordPress GUID so feed readers don't show migrated photos as
       # new, and leave the rest of each migrated album out of the feed.
       photo["guid"] = migrated ? "https://blog.luiscarlospando.com/?p=#{migrated['wp_id']}" : photo["id"]
       photo["in_feed"] = migrated.nil? || migrated["cover"]
+    end
+
+    # Migrated photos also show the likes and replies their blog post received.
+    def add_social(photo, migrated, site_url)
+      old_post = migrated if migrated && migrated["cover"]
+      photo["toot_url"] ||= old_post && old_post["toot_url"]
+      photo["webmention_targets"] = [
+        "#{site_url}/photos/#{photo['id']}/",
+        old_post && old_post["wp_link"]
+      ].compact
     end
 
     # The CDN resizes on the fly, except for animated GIFs (it makes them bigger).

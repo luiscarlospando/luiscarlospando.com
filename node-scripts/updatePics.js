@@ -29,6 +29,11 @@ function dimensions(exif) {
     return rotated ? { width: height, height: width } : { width, height };
 }
 
+function tootUrl(mastodon) {
+    const url = typeof mastodon === 'string' ? mastodon : mastodon?.url;
+    return /^https:\/\//.test(url ?? '') ? url : undefined;
+}
+
 // The rest of the EXIF is dropped on purpose: it's not displayed and may
 // contain private details.
 function pickFields(pic) {
@@ -39,6 +44,8 @@ function pickFields(pic) {
         mime: pic.mime,
         description: (pic.description ?? '').replace(/\r\n?/g, '\n').trim(),
         alt: (pic.alt_text || pic.alt || '').trim(),
+        // Toot URL, when the pic was cross-posted from some.pics
+        toot_url: tootUrl(pic.mastodon),
         tags: [...new Set(pic.tags ?? [])],
         ...dimensions(pic.exif),
     };

@@ -13,12 +13,24 @@
 
                 <h1 class="title p-name">{{ page.title | escape }}</h1>
 
-                <p>
-                    <small class="text-muted">
-                        <a class="u-url" href="{{ page.url }}"><time class="dt-published" datetime="{{ photo.created_iso }}"><em><i class="fa-solid fa-clock"></i> {{ photo.created_human }}</em></time></a>
-                        · <a class="u-syndication" href="https://{{ site.omglol_username }}.some.pics/{{ photo.id }}" rel="me noreferrer noopener" target="_blank"><em><i class="fa-solid fa-camera"></i> Ver en some.pics</em></a>
-                    </small>
-                </p>
+                <!-- Same markup as template-parts/post-details.php in the blog's theme -->
+                <div class="post-details">
+                    <span class="author">
+                        Por <a href="/about/" rel="author">{{ site.author }}</a>
+                    </span>
+                    <span class="mastodon">
+                        (<a href="{{ site.mastodon_url }}" data-toggle="tooltip" data-placement="bottom" title="Sígueme en Mastodon" target="_blank" rel="me noopener"><i class="fa-brands fa-mastodon" aria-hidden="true"></i> <span class="sr-only">Mastodon</span> @{{ site.mastodon_username }}</a>)
+                    </span>
+                    <time class="date dt-published" datetime="{{ photo.created_iso }}" data-relative-time data-toggle="tooltip" data-placement="bottom" title="{{ photo.created_full }}">{{ photo.created_human }}</time>
+                    <span class="separator" aria-hidden="true">&middot;</span>
+                    <span class="permalink">
+                        <a class="u-url" href="{{ page.url }}" rel="bookmark"><i class="fa-solid fa-link" aria-hidden="true"></i> Permalink</a>
+                    </span>
+                    <span class="separator" aria-hidden="true">&middot;</span>
+                    <span class="syndication">
+                        <a class="u-syndication" href="https://pics.{{ site.domain }}/{{ photo.id }}" rel="me noopener" target="_blank"><i class="fa-solid fa-camera" aria-hidden="true"></i> Ver en some.pics</a>
+                    </span>
+                </div>
 
                 <div class="e-content">
                     <p class="text-center">
@@ -41,19 +53,85 @@
                 </div>
             </article>
 
+            <!-- From here to "support me": same markup as single.php in the blog's theme -->
             <div class="w-100 float-left d-block">
                 <hr class="mt-2">
             </div>
 
-            <p>
-                <button class="btn btn-primary tinylytics_kudos"></button>
-            </p>
+            <!-- likes & boosts -->
+            <ul class="list-inline mb-0">
+                <li class="list-inline-item">
+                    <h3 class="mt-0"><i class="fa-solid fa-heart"></i> Likes</h3>
+                </li>
+            </ul>
 
-            <p class="text-center">
-                ¿Algún comentario? Escríbeme por <a href="mailto:{{ site.email }}?subject=Re:%20{{ page.title | url_encode | replace: '+', '%20' }}"><i class="fa-solid fa-envelope"></i> correo</a>.
-            </p>
+            <ul class="list-inline">
+                <li class="list-inline-item">
+                    <button class="btn btn-primary mb-3 tinylytics_kudos"></button>
+                </li>
+                <li class="list-inline-item mb-0">
+                    <div class="bubbles-vote" data-url="{{ site.url }}{{ page.url }}"></div>
+                </li>
+            </ul>
 
-            <div class="pagination-controls" style="display: flex; justify-content: center; align-items: center; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem;">
+            <div id="webmentions-likes-subtitle"></div>
+            <ul id="webmentions-likes" class="list-inline mb-4"></ul>
+
+            <div id="webmentions-boosts-subtitle"></div>
+            <ul id="webmentions-boosts" class="list-inline mb-4"></ul>
+
+            <!-- comments - replies -->
+            <ul id="comments-title" class="list-inline">
+                <li class="list-inline-item">
+                    <h2><i class="fa-solid fa-comment"></i> Comentarios</h2>
+                </li>
+                {% if photo.toot_url %}
+                <li class="list-inline-item">
+                    <a class="btn btn-primary btn-sm" href="{{ photo.toot_url | escape }}" target="_blank" rel="noopener noreferrer" style="vertical-align: super;"><i class="fa-solid fa-reply"></i> Responder (en Mastodon)</a>
+                </li>
+                {% endif %}
+            </ul>
+
+            <div class="comments-disclaimer mb-4 text-center">
+                Coméntame por <a href="mailto:{{ site.email }}?subject=Re:%20{{ page.title | url_encode | replace: '+', '%20' }}"><i class="fa-solid fa-envelope"></i> correo</a> o respóndeme en {% if photo.toot_url %}<a href="{{ photo.toot_url | escape }}" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-mastodon"></i> Mastodon</a> (dale <i class="fa-solid fa-star"></i> <em>fav</em> o <i class="fa-solid fa-rocket"></i> <em>boost</em> para aparecer arriba){% else %}<a href="{{ site.mastodon_url }}" target="_blank" rel="me noopener"><i class="fa-brands fa-mastodon"></i> Mastodon</a>{% endif %}. ¿Algo que no tenga que ver con esta foto? Pásate a mi <a href="/contact/"><i class="fa-solid fa-address-card"></i> página de contacto</a> o contáctame en <a href="{{ site.discord_profile }}" rel="me noopener" target="_blank"><i class="fa-brands fa-discord"></i> Discord</a>.
+            </div>
+
+            <div id="webmentions-comments-subtitle"></div>
+            <div id="webmentions-comments" data-targets="{{ photo.webmention_targets | jsonify | escape }}"></div>
+
+            <div class="w-100 float-left d-block">
+                <hr class="mt-1">
+            </div>
+
+            <!-- support me -->
+            <div class="text-center">
+                <h3 class="heading-inline">¿Te gustó esta foto? <i class="fa-solid fa-heart"></i></h3>
+            </div>
+
+            <div class="share-post card text-center mb-4">
+                <div class="card-body">
+                    <p>Lee más en el <a class="btn btn-primary btn-sm" href="{{ site.blog_url }}/"><i class="fa-solid fa-message"></i> Blog</a>, revisa en qué ando <a class="btn btn-primary btn-sm" href="/now/"><i class="fa-solid fa-clock"></i> Now</a>, o déjame un saludo en el <a class="btn btn-primary btn-sm" href="/guestbook/"><i class="fa-solid fa-pen-nib"></i> Guestbook</a>.</p>
+
+                    <p>Más maneras de apoyarme:</p>
+
+                    <ul class="list-inline mb-0">
+                        <li class="list-inline-item">
+                            <a class="btn btn-primary btn-sm" href="/support/"><i class="fa-solid fa-mug-hot"></i> Cómprame un café</a>
+                        </li>
+                        <li class="list-inline-item">
+                            <a class="btn btn-primary btn-sm" href="{{ site.mastodon_url }}" rel="me noopener" target="_blank"><i class="fa-brands fa-mastodon"></i> Sígueme en Mastodon</a>
+                        </li>
+                        <li class="list-inline-item">
+                            <a class="btn btn-primary btn-sm" href="{{ site.bluesky_url }}" rel="me noopener" target="_blank"><i class="fa-brands fa-bluesky"></i> Sígueme en Bluesky</a>
+                        </li>
+                        <li class="list-inline-item">
+                            <a class="btn btn-primary btn-sm" href="/subscribe/"><i class="fa-solid fa-rss"></i> Suscríbete por RSS</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pagination-controls" style="clear: both; display: flex; justify-content: center; align-items: center; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem;">
                 {% if page.prev_id %}
                 <a class="btn btn-primary" href="/photos/{{ page.prev_id }}/">« Anterior</a>
                 {% else %}
@@ -72,5 +150,8 @@
         </div>
     </div>
 </section>
+
+<!-- Bubbles -->
+<script src="https://bubbles.town/vote.js" defer></script>
 
 {% include footer.html %}

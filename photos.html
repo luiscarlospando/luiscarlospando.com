@@ -36,7 +36,7 @@ permalink: /photos/
 <div id="photos-timeline" data-per-page="{{ per_page }}">
     {% assign first_photos = site.data.pics | slice: 0, per_page | group_by: "year" %}
     {% for year in first_photos %}
-    <h2 class="year-heading photos-year-heading mb-3" id="{{ year.name }}">{{ year.name }}</h2>
+    <h2 class="year-heading mb-3" id="{{ year.name }}">{{ year.name }}</h2>
     <div class="photos-grid" data-year="{{ year.name }}">
         <div class="grid-sizer col-6 col-md-4"></div>
         {% for photo in year.items %}

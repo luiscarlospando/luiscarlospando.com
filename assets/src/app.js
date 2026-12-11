@@ -33,6 +33,7 @@ import "./blog";
 import "./scroll-events";
 import "./masonry";
 import "./load-more-photos";
+import "./photos";
 import "./back-to-top";
 import "./deepl";
 import "./music-now-playing";

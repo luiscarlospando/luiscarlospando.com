@@ -188,7 +188,7 @@ function Navigation() {
                 },
                 {
                     id: "subscribe-photos",
-                    url: "https://subscribeopenly.net/subscribe/?url=https://blog.luiscarlospando.com/photos/rss",
+                    url: "https://subscribeopenly.net/subscribe/?url=https://luiscarlospando.com/photos/feed.xml",
                     icon: "fa-solid fa-square-rss",
                     text: "Fotos",
                 },

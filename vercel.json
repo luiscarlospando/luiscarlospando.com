@@ -1,9 +1,21 @@
 {
-    "buildCommand": "npm install && npm run build && (npm run update-s || true) && bundle exec jekyll build && (npm run build-curl || true)",
+    "buildCommand": "npm install && npm run build && (npm run update-s || true) && (npm run update-p || true) && bundle exec jekyll build && (npm run build-curl || true)",
     "outputDirectory": "_site",
     "installCommand": "npm install && bundle install",
     "framework": null,
     "devCommand": "bundle exec jekyll serve --port $PORT",
+    "redirects": [
+        {
+            "source": "/photos/:year(\\d{4})/:path*",
+            "destination": "https://blog.luiscarlospando.com/photos/:year/:path*",
+            "permanent": false
+        },
+        {
+            "source": "/photos/:feed(rss|feed)",
+            "destination": "/photos/feed.xml",
+            "permanent": false
+        }
+    ],
     "headers": [
         {
             "source": "/api/(.*)",

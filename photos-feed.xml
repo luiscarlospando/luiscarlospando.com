@@ -1,0 +1,26 @@
+---
+layout: null
+permalink: /photos/feed.xml
+sitemap: false
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+    <channel>
+        <title>Fotos - {{ site.title | xml_escape }}</title>
+        <link>{{ site.url }}/photos/</link>
+        <description>Algunas fotos que tomo con mi teléfono o fotos que me ha tomado alguien más.</description>
+        <language>es</language>
+        <atom:link href="{{ site.url }}/photos/feed.xml" rel="self" type="application/rss+xml" />
+        {% assign photos = site.data.pics | where: "in_feed", true %}
+        {% for photo in photos limit: 30 %}
+        {% capture html %}<p><img src="{{ photo.full_url }}" alt="{{ photo.alt | escape }}"></p>{{ photo.body | markdownify }}{% endcapture %}
+        <item>
+            <title>{{ photo.title | xml_escape }}</title>
+            <link>{{ site.url }}/photos/{{ photo.id }}/</link>
+            <guid isPermaLink="false">{{ photo.guid }}</guid>
+            <pubDate>{{ photo.created_rfc822 }}</pubDate>
+            <description>{{ html | xml_escape }}</description>
+        </item>
+        {% endfor %}
+    </channel>
+</rss>

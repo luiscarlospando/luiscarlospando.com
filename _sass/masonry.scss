@@ -7,7 +7,8 @@
 /**
  * Masonry grid container with negative margins to offset item padding
  */
-.masonry-grid {
+.masonry-grid,
+.photos-grid {
     margin: 0 -15px;
 }
 
@@ -35,4 +36,20 @@
     display: block;
     width: 100%;
     height: auto;
+}
+
+/* ==========================================================================
+   PHOTOS TIMELINE (/photos)
+   ========================================================================== */
+
+// Keep the year heading clear of the fixed top bar when jumping to it
+.photos-year-heading {
+    scroll-margin-top: 4rem;
+}
+
+// Bootstrap's inline-block .figure shrinks to its caption until the image
+// loads. Full width lets the image's width/height attributes reserve its space,
+// so nothing moves while lazy images load.
+.photos-grid .figure-foto {
+    display: block;
 }

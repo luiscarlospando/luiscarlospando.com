@@ -3,7 +3,7 @@
 <head profile="http://gmpg.org/xfn/11">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <title>{% if page.url == "/" %}{% else %}{{ page.title }} - {% endif %}{{ site.title }}</title>
+    <title>{% if page.url == "/" %}{% else %}{{ page.title | escape_once }} - {% endif %}{{ site.title }}</title>
 
     <!--
     ================================================================================
@@ -55,8 +55,8 @@
     -->
 
     <!-- Primary Meta Tags -->
-    <meta name="title" content="{% if page.url == '/' %}{% else %}{{ page.title }} - {% endif %}{{ site.title }}" />
-    <meta name="description" content="{{ page.description }}" />
+    <meta name="title" content="{% if page.url == '/' %}{% else %}{{ page.title | escape_once }} - {% endif %}{{ site.title }}" />
+    <meta name="description" content="{{ page.description | escape_once }}" />
     <meta name="robots" content="index, follow" />
     <meta name="author" content="{{ site.author }}" />
     <meta name="fediverse:creator" content="@{{ site.mastodon_username }}@{{ site.mastodon_instance }}" />
@@ -78,13 +78,13 @@
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="{% if page.url == '/' %}{{ site.url }}{% else %}{{ site.url }}{{ page.url }}{% endif %}" />
-    <meta property="og:title" content="{% if page.url == '/' %}{% else %}{{ page.title }} - {% endif %}{{ site.title }}" />
-    <meta property="og:description" content="{{ page.description }}" />
-    <meta property="og:image" content="{{ site.url }}{{ page.image }}" />
+    <meta property="og:title" content="{% if page.url == '/' %}{% else %}{{ page.title | escape_once }} - {% endif %}{{ site.title }}" />
+    <meta property="og:description" content="{{ page.description | escape_once }}" />
+    <meta property="og:image" content="{% if page.image contains '://' %}{{ page.image }}{% else %}{{ site.url }}{{ page.image }}{% endif %}" />
 
     <!-- Meta Tags Generated with https://metatags.io -->
     <link rel="alternate" type="application/rss+xml" title="{{ site.title }} - Posts" href="https://blog.{{ site.domain }}/rss/" />
-    <link rel="alternate" type="application/rss+xml" title="{{ site.title }} - Fotos" href="https://blog.{{ site.domain }}/photos/rss/" />
+    <link rel="alternate" type="application/rss+xml" title="{{ site.title }} - Fotos" href="{{ site.url }}/photos/feed.xml" />
     <link rel="alternate" type="application/rss+xml" title="{{ site.title }} - Links" href="https://bg.raindrop.io/rss/public/50598757" />
     <link rel="alternate" type="application/rss+xml" title="{{ site.title }} - Statuslog" href="https://mijo.status.lol/feed/rss" />
     <link rel="alternate" type="application/rss+xml" title="{{ site.title }} - Crucial Tracks" href="https://www.crucialtracks.org/profile/mijo/feed" />
@@ -143,7 +143,7 @@
         <img class="u-photo" src="{{ site.url }}/assets/images/avatar.webp" alt="{{ site.author }}'s avatar">
         <img class="u-logo" src="{{ site.url }}/assets/images/avatar.webp" alt="{{ site.author }}'s logo">
         <a class="p-name" href="{{ site.url }}" rel="author">{{ site.author }}</a>
-        <span class="p-note">{{ page.description }}</span>
+        <span class="p-note">{{ page.description | escape_once }}</span>
         <a rel="me" class="u-url u-uid" href="{% if page.url == '/' %}{{ site.url }}{% else %}{{ site.url }}{{ page.url }}{% endif %}">Permalink</a>
     </span>
     

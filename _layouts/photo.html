@@ -1,0 +1,76 @@
+{% include header.html %}
+{% assign photo = page.photo %}
+
+<section id="main-content" class="container site-body">
+    <div class="row">
+        <div class="col-12 col-md-10 offset-md-1">
+            <article class="h-entry">
+                <ul class="list-inline mt-4 mb-1">
+                    <li class="list-inline-item">
+                        <a href="/photos/" class="badge badge-secondary">Fotos</a>
+                    </li>
+                </ul>
+
+                <h1 class="title p-name">{{ page.title | escape }}</h1>
+
+                <p>
+                    <small class="text-muted">
+                        <a class="u-url" href="{{ page.url }}"><time class="dt-published" datetime="{{ photo.created_iso }}"><em><i class="fa-solid fa-clock"></i> {{ photo.created_human }}</em></time></a>
+                        · <a class="u-syndication" href="https://{{ site.omglol_username }}.some.pics/{{ photo.id }}" rel="me noreferrer noopener" target="_blank"><em><i class="fa-solid fa-camera"></i> Ver en some.pics</em></a>
+                    </small>
+                </p>
+
+                <div class="e-content">
+                    <p class="text-center">
+                        <a href="{{ photo.url }}" target="_blank" rel="noopener" aria-label="Ver foto en tamaño completo">
+                            <img src="{{ photo.full_url }}" class="u-photo rounded img-fluid"{% if photo.width %} width="{{ photo.width }}" height="{{ photo.height }}"{% endif %} alt="{{ photo.alt | escape }}">
+                        </a>
+                    </p>
+                    {{ photo.body | markdownify }}
+                </div>
+
+                {% if photo.tags.size > 0 %}
+                <div class="hashtag-list">
+                    {% for tag in photo.tags %}<span class="badge badge-custom p-category">#{{ tag | escape }}</span> {% endfor %}
+                </div>
+                {% endif %}
+
+                <div class="p-author h-card d-none">
+                    <a class="u-url p-name" href="{{ site.url }}/">{{ site.author }}</a>
+                    <img class="u-photo" src="{{ site.url }}/assets/images/avatar.webp" alt="">
+                </div>
+            </article>
+
+            <div class="w-100 float-left d-block">
+                <hr class="mt-2">
+            </div>
+
+            <p>
+                <button class="btn btn-primary tinylytics_kudos"></button>
+            </p>
+
+            <p class="text-center">
+                ¿Algún comentario? Escríbeme por <a href="mailto:{{ site.email }}?subject=Re:%20{{ page.title | url_encode | replace: '+', '%20' }}"><i class="fa-solid fa-envelope"></i> correo</a>.
+            </p>
+
+            <div class="pagination-controls" style="display: flex; justify-content: center; align-items: center; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem;">
+                {% if page.prev_id %}
+                <a class="btn btn-primary" href="/photos/{{ page.prev_id }}/">« Anterior</a>
+                {% else %}
+                <button class="btn btn-primary" disabled>« Anterior</button>
+                {% endif %}
+                {% if page.next_id %}
+                <a class="btn btn-primary" href="/photos/{{ page.next_id }}/">Siguiente »</a>
+                {% else %}
+                <button class="btn btn-primary" disabled>Siguiente »</button>
+                {% endif %}
+            </div>
+
+            <p class="text-center">
+                <a class="btn btn-primary" href="/photos/">« Regresar a Fotos</a>
+            </p>
+        </div>
+    </div>
+</section>
+
+{% include footer.html %}

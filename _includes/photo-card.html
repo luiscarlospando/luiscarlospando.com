@@ -1,0 +1,10 @@
+<div class="grid-item col-6 col-md-4" data-photo-id="{{ include.photo.id }}" data-year="{{ include.photo.year }}">
+    <figure class="figure figure-foto">
+        <a href="/photos/{{ include.photo.id }}/" data-toggle="tooltip" data-placement="top" title="{{ include.photo.title | escape }}">
+            <img src="{{ include.photo.thumb_url }}" class="thumb-foto rounded img-fluid"{% if include.photo.width %} width="{{ include.photo.width }}" height="{{ include.photo.height }}"{% endif %} {% if include.lazy %}loading="lazy" {% endif %}alt="{{ include.photo.alt | escape }}">
+        </a>
+        <figcaption class="figure-caption text-center">
+            <time datetime="{{ include.photo.created_iso }}">{{ include.photo.created_short }}</time>
+        </figcaption>
+    </figure>
+</div>

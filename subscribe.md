@@ -62,7 +62,7 @@ Este es el feed principal de mi blog personal.
 <div class="col-md-6 my-auto">
 <ul class="list-unstyled">
 <li>
-<a href="{{ site.blog_url }}/photos/" rel="me">
+<a href="/photos/" rel="me">
     📸 Fotos
 </a>
 </li>

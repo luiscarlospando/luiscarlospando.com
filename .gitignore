@@ -30,6 +30,7 @@ Thumbs.db
 # the Vercel build depends on them at build time)
 node-scripts/*
 !node-scripts/updateStatuslog.js
+!node-scripts/updatePics.js
 !node-scripts/generateCurlHome.js
 
 # Logs
@@ -42,3 +43,8 @@ TEMP_CHANGELOG.md
 
 # Documentación interna (no versionada)
 docs/
+
+# Variables de entorno locales (secretos)
+.env
+.env.local
+.env.*.local

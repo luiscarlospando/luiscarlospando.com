@@ -1,0 +1,51 @@
+---
+layout: page
+title: Fotos
+description: Algunas fotos que tomo con mi teléfono o fotos que me ha tomado alguien más.
+image: /assets/images/logo.png
+tags: [fotos, photos, fotografia, some-pics, omg-lol]
+permalink: /photos/
+---
+
+{% assign per_page = 12 %}
+{% assign years = site.data.pics | group_by: "year" %}
+
+<p class="text-center">{{ page.description }}</p>
+
+<p class="text-center">
+    <a class="btn btn-primary btn-sm" href="{{ site.photos_feed }}" rel="me">
+        <i class="fa-solid fa-rss"></i> Suscribirse
+    </a>
+</p>
+
+<nav class="photos-years text-center mb-4" aria-label="Ir a un año">
+    {% for year in years %}<a href="#{{ year.name }}" data-year="{{ year.name }}">{{ year.name }}</a>{% unless forloop.last %} · {% endunless %}{% endfor %}
+</nav>
+
+{% comment %} Una sola línea de tiempo: las primeras fotos aquí y el resto en el
+<template>, de donde las va sacando assets/src/photos.js. {% endcomment %}
+<div id="photos-timeline" data-per-page="{{ per_page }}">
+    {% assign first_photos = site.data.pics | slice: 0, per_page | group_by: "year" %}
+    {% for year in first_photos %}
+    <h2 class="year-heading photos-year-heading mb-3" id="{{ year.name }}">{{ year.name }}</h2>
+    <div class="photos-grid" data-year="{{ year.name }}">
+        <div class="grid-sizer col-6 col-md-4"></div>
+        {% for photo in year.items %}
+        {% include photo-card.html photo=photo %}
+        {% endfor %}
+    </div>
+    {% endfor %}
+</div>
+
+{% if site.data.pics.size > per_page %}
+<template id="photos-rest">
+    {% for photo in site.data.pics offset: per_page %}
+    {% include photo-card.html photo=photo lazy=true %}
+    {% endfor %}
+</template>
+<div class="pagination text-center mt-3">
+    <button type="button" id="photos-more" class="btn btn-primary">
+        <i class="fa-solid fa-arrow-rotate-right me-2"></i> Cargar más fotos
+    </button>
+</div>
+{% endif %}

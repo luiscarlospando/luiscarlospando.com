@@ -108,7 +108,7 @@ last-modified-at: <span id="last-updated-at">2026-08-27 15:03:00</span>
 </a>
 </li>
 <li>
-<small>Este es el shader que uso en la terminal Ghostty. Añade aberración cromática, brillo, scanlines y matriz de puntos para lograr un aspecto auténtico de CRT.</small>
+<small>Este es el shader que hice para la terminal Ghostty. Añade aberración cromática, brillo, scanlines y matriz de puntos para lograr un aspecto auténtico de CRT.</small>
 </li>
 </ul>
 </div>

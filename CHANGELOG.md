@@ -8,6 +8,17 @@ permalink: /changelog/
 
 <p class="text-center">Todos los cambios a mi sitio se documentan en este archivo. Este proyecto sigue el formato [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).</p>
 
+## [`v2.85.0`](https://github.com/luiscarlospando/luiscarlospando.com/compare/v2.84.0...v2.85.0) - 2026-12-17
+
+- Migrar /photos a some.pics [`10b98e8`](https://github.com/luiscarlospando/luiscarlospando.com/commit/10b98e8c9206cb00f6e44be616947779dd4ad2eb)
+- Igualar template al single del blog [`302579b`](https://github.com/luiscarlospando/luiscarlospando.com/commit/302579b9523b02e63dc237cf00874cf37f5d9d34)
+- Adherir sitio a la especificación sugerida por SocialSpec.org [`9c87ad3`](https://github.com/luiscarlospando/luiscarlospando.com/commit/9c87ad38eac7dbc1605e881c45aa523c28d6c99d)
+- Agregar terminal Rex [`f209dbe`](https://github.com/luiscarlospando/luiscarlospando.com/commit/f209dbe78a388daa2e3296f0396fbd1448ed3ce4)
+- Migrar /photos a some.pics [`92b5c10`](https://github.com/luiscarlospando/luiscarlospando.com/commit/92b5c10b17d2e6752f97722e021bf843449f2311)
+- Actualizar CHANGELOG [`79dc40a`](https://github.com/luiscarlospando/luiscarlospando.com/commit/79dc40a675ef3f5b7fae48de1301686cb2f3dcdb)
+- Implementar modal [`d3194a0`](https://github.com/luiscarlospando/luiscarlospando.com/commit/d3194a0106367cfcb3c0752163950262f6d5e096)
+- Deploy v2.85.0 [`5dee1e3`](https://github.com/luiscarlospando/luiscarlospando.com/commit/5dee1e3bde1bbe9d18271a92821e07b785ae14c8)
+
 ## [`v2.84.0`](https://github.com/luiscarlospando/luiscarlospando.com/compare/v2.83.0...v2.84.0) - 2026-12-10
 
 - Agregar NeatPet [`edbc2e7`](https://github.com/luiscarlospando/luiscarlospando.com/commit/edbc2e7bf940f8626c3893c006156e1cbff014d5)

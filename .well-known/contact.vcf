@@ -1,0 +1,12 @@
+BEGIN:VCARD
+VERSION:4.0
+FN:Luis Carlos Pando
+N:Pando;Luis Carlos;;;
+NICKNAME:Mijo
+EMAIL;PREF=1:hey@luiscarlospando.com
+URL;PREF=1:https://luiscarlospando.com
+URL:https://social.lol/@mijo
+URL:https://bsky.app/profile/luiscarlospando.com
+PHOTO:https://luiscarlospando.com/assets/images/profile-pic.webp
+SOURCE:https://luiscarlospando.com/.well-known/contact.vcf
+END:VCARD

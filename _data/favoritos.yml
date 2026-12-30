@@ -3,18 +3,28 @@
 # Si algo lleva ": " o empieza con un símbolo, ponlo entre comillas.
 
 - frase: Mi banda favorita es
-  cosa: Funeral For A Friend
+  cosa: Basement
 - frase: Mi videojuego favorito es
   cosa: Super Mario Bros. 3
 - frase: Mi película favorita es
   cosa: Buffalo '66
-- frase: Mi marca favorita es
+- frase: Mi marca de tecnología favorita es
   cosa: Apple
 - frase: Mi cerveza favorita es
   cosa: Blue Moon
-- frase: Mi comida favorita son
-  cosa: los tacos
+- frase: Mi comida favorita es
+  cosa: la mexicana
 - frase: Mi lugar favorito es
   cosa: la Ciudad de México
 - frase: Mi caricatura favorita es
   cosa: Hey, Arnold!
+- frase: Mi género favorito es
+  cosa: el post-hardcore
+- frase: Mi app favorita es
+  cosa: Raycast
+- frase: Mi consola favorita es
+  cosa: el Nintendo Switch
+- frase: Mis lentes favoritos son
+  cosa: los Ray-Ban Wayfarer
+- frase: Mis tenis favoritos son
+  cosa: los Vans Old Skool

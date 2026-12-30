@@ -83,6 +83,22 @@ luiscarlospando.com/
 
 ---
 
+## ✏️ Dónde se edita cada cosa
+
+| Contenido | Archivo |
+|---|---|
+| Apps de [/uses](https://luiscarlospando.com/uses/) | `_data/uses.yml` |
+| [Mis cosas favoritas](https://luiscarlospando.com/favoritos/) | `_data/favoritos.yml` |
+| [Top 4](https://luiscarlospando.com/top4/) | `top-4.md` |
+| [Juegos favoritos](https://luiscarlospando.com/games/favorites/) | `games-favorites.md` |
+| [Blogroll](https://luiscarlospando.com/blogroll/) | `blogroll.md` y `_includes/blogroll.opml` (los dos) |
+| Fun facts del menú | `assets/data/random-facts.json` |
+| Links del menú | `assets/src/components/navigation.js` |
+
+La fecha de "Última actualización" se cambia a mano en `last-modified-at`, al inicio del `.md` de cada página.
+
+---
+
 ## 🚀 Deploy
 
 El sitio se despliega automáticamente en **Vercel** cada vez que hago push a la rama `main`. No se requiere configuración adicional.

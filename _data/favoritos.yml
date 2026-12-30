@@ -1,0 +1,20 @@
+# Cada entrada se lee como una sola frase: "Mi banda favorita es Thursday"
+# Escribe la frase completa hasta el verbo (es/son), sin punto final.
+# Si algo lleva ": " o empieza con un símbolo, ponlo entre comillas.
+
+- frase: Mi banda favorita es
+  cosa: Funeral For A Friend
+- frase: Mi videojuego favorito es
+  cosa: Super Mario Bros. 3
+- frase: Mi película favorita es
+  cosa: Buffalo '66
+- frase: Mi marca favorita es
+  cosa: Apple
+- frase: Mi cerveza favorita es
+  cosa: Blue Moon
+- frase: Mi comida favorita son
+  cosa: los tacos
+- frase: Mi lugar favorito es
+  cosa: la Ciudad de México
+- frase: Mi caricatura favorita es
+  cosa: Hey, Arnold!

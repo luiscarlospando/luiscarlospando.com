@@ -237,6 +237,12 @@ function Navigation() {
                     text: "Top 4",
                 },
                 {
+                    id: "other-favoritos",
+                    url: "https://luiscarlospando.com/favoritos/",
+                    icon: "fa-solid fa-heart",
+                    text: "Mis cosas favoritas",
+                },
+                {
                     id: "other-nope",
                     url: "https://luiscarlospando.com/nope/",
                     icon: "fa-solid fa-ban",

@@ -1,0 +1,17 @@
+.favoritos {
+    margin: 3rem 0;
+    text-align: center;
+}
+
+.favoritos-frase {
+    align-content: center;
+    min-height: 4.8em; // Keeps the buttons in place when a sentence wraps.
+    font-size: clamp(1.75rem, 6vw, 3rem);
+    font-weight: 700;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+
+    strong {
+        color: $linkColor;
+    }
+}

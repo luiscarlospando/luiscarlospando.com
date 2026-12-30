@@ -50,6 +50,7 @@ import "./paintbook-pagination";
 import "./weather";
 import "./webring";
 import "./other";
+import "./favoritos";
 
 // React components
 import "./components/navigation";

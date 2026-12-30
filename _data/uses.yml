@@ -1,0 +1,324 @@
+# Apps de /uses/. Se acomodan solas en orden alfabético.
+#
+# - nombre: Nombre de la app
+#   icono: archivo.webp            (en assets/images/uses/)
+#   link: https://ejemplo.com/     (opcional: sin link no hay botón)
+#   boton: Crear cuenta            (opcional: si no, dice "Descargar")
+#   plataformas: [macOS, iOS]      (opcional)
+#   referido: true                 (opcional: agrega "Link referido")
+#   id: mi-app                     (opcional: para /uses/#mi-app; si no, sale del nombre)
+#   texto: >-
+#     Acepta Markdown: *cursivas*, `código` y [links](https://ejemplo.com/).
+
+- nombre: 1Password
+  id: 1-password
+  icono: 1password.webp
+  link: https://1password.com/
+  plataformas: [macOS, iOS]
+  texto: >-
+    Uso 1Password para generar contraseñas aleatorias para todo, mejorar mi
+    seguridad y hacerme la vida más fácil.
+
+- nombre: Alcove
+  icono: alcove.webp
+  link: https://tryalcove.com/
+  plataformas: [macOS]
+  texto: >-
+    Para mi, Alcove es el *notch/dynamic island* que más se comporta y se ve
+    como si fuera un feature nativo hecho por Apple. Lo uso para ver lo que
+    estoy escuchando en Apple Music y ver algunas notificaciones del
+    sistema. No tiene tantos *features* como algunos de la competencia, pero
+    también es parte de su encanto.
+
+- nombre: Amphetamine
+  icono: amphetamine.webp
+  link: https://apps.apple.com/es/app/amphetamine/id937984704?mt=12
+  plataformas: [macOS]
+  texto: >-
+    Utilizo Amphetamine para mantener despierta mi Mac cuando estoy
+    realizando algo importante y por ejemplo me tengo que ir a hacer otras
+    cosas. Además lo puedo controlar desde Raycast. 😉
+
+- nombre: Apple Music
+  icono: music.webp
+  plataformas: [macOS, iOS]
+  texto: >-
+    Apple Music es mi servicio de música en streaming. La calidad de
+    sonido es muy, muy buena y además puedo administrar mis archivos locales
+    también.
+
+- nombre: Calendar.app
+  id: calendar
+  icono: calendar.webp
+  plataformas: [macOS, iOS]
+  texto: >-
+    Descubrí que, después de usar otras apps como Amie o Notion Calendar,
+    que la app nativa de Apple me ofrece lo mismo ahora en las versiones más
+    recientes de macOS como de iOS.
+
+- nombre: Claude
+  icono: claude.webp
+  link: https://claude.ai/
+  plataformas: [macOS, iOS]
+  texto: >-
+    Claude es mi LLM favorito, me ayuda a resolver dudas y problemas y
+    automatizar tareas repetitivas. Usa [mi
+    link](https://claude.ai/referral/qU_mtI5erg) para probar Claude gratis
+    por una semana.
+
+- nombre: CleanShot X
+  icono: cleanshot-x.webp
+  link: https://cleanshot.sjv.io/y2GPo3
+  plataformas: [macOS]
+  referido: true
+  texto: >-
+    Todos los días tomo screenshots y es horrible que se vayan apilando en
+    mi escritorio. CleanShot X soluciona el problema y me permite editar los
+    screenshots antes de compartirlos.
+
+- nombre: Current
+  icono: current.webp
+  link: https://apps.apple.com/us/app/current-reader/id6758530974
+  plataformas: [macOS, iOS]
+  texto: >-
+    Current es un lector RSS que convierte tus feeds en un “río” de
+    artículos que aparecen, duran lo necesario y se desvanecen, sin
+    contadores de "no leídos" ni sensación de estar atrasado.
+
+- nombre: Dia
+  icono: dia.webp
+  link: https://diabrowser.com/invite/OP8OB9
+  plataformas: [macOS]
+  referido: true
+  texto: >-
+    Después de aguantar lo más que pude usando Arc, he decidido migrar
+    completamente a Dia, el sucesor de Arc. Arc ya solo estaba recibiendo
+    actualizaciones de seguridad y no tenía programadas nuevas
+    características. Considero que al día de hoy, Dia ya es aceptable y poco
+    a poco va pareciéndose más a Arc.
+
+- nombre: Discord
+  icono: discord.webp
+  link: https://discordapp.com/
+  plataformas: [macOS, iOS]
+  texto: >-
+    Uso Discord para mantenerme en contacto con [mis amigos de Mode
+    7](/discord) y también para conectar y conocer gente de diferentes
+    comunidades con las que pueda compartir gustos o ideas.
+
+- nombre: eqMac
+  icono: eqmac.webp
+  link: https://eqmac.app/
+  plataformas: [macOS]
+  texto: >-
+    Utilizo [eqMac](https://eqmac.app/) para configurar la ecualización del
+    sonido en mis Macs y especialmente me sirve para mejorar el sonido de
+    mis audífonos SteelSeries Arctis 3 Bluetooth. Recomiendo usar
+    [AutoEq](https://github.com/jaakkopasanen/AutoEq) para ver la mejor
+    ecualización para tus modelos de audífonos.
+
+- nombre: Figma
+  icono: figma.webp
+  link: https://www.figma.com/
+  plataformas: [macOS]
+  texto: >-
+    Uso Figma para diseño de interfaces, prototipado y colaboración en
+    equipo.
+
+- nombre: Handy
+  icono: handy.webp
+  link: https://handy.computer/
+  plataformas: [macOS]
+  texto: >-
+    Handy es una sencilla app que uso para dictarle texto a mi computadora.
+    Hace una sola cosa y la hace muy bien. Recomiendo.
+
+- nombre: Hermes
+  icono: hermes.webp
+  link: https://hermes-agent.nousresearch.com/
+  plataformas: [macOS]
+  texto: >-
+    Uso Hermes como mi asistente personal y para otras cosas locochonas.
+
+- nombre: Klack
+  icono: klack.webp
+  link: https://tryklack.com/
+  plataformas: [macOS]
+  texto: >-
+    Esta app ni siquiera es necesaria, pero está muy chida. Sirve para
+    personalizar el sonido de las teclas de mi teclado para simular el
+    sonido de un teclado mecánico.
+
+- nombre: Last.fm
+  icono: last-fm.webp
+  link: https://www.last.fm/join
+  boton: Crear cuenta
+  plataformas: [Web]
+  texto: >-
+    Si estás morrit@, tal vez no sepas qué onda con
+    [Last.fm](https://www.last.fm/join), pero es hermoso. Last.fm es un
+    servicio que sirve para *scrobblear* o registrar la música que vas
+    escuchando. Uso su API para mostrar lo que estoy escuchando actualmente
+    aquí en mi sitio. Llevo más de 20 años usándolo (🤯) y la bitácora de mis
+    hábitos musicales me ayuda a saber cómo ha ido cambiado mi gusto
+    musical. Es compatible con Apple Music y Spotify, es gratis, nada
+    pierden.
+
+- nombre: Mail.app
+  id: mail
+  icono: mail.webp
+  plataformas: [macOS, iOS]
+  texto: >-
+    He intentado muchos clientes de correo, pero Mail.app ha mejorado mucho
+    y ahora es mi cliente de correo preferido. Además, su integración con
+    iCloud y su capacidad para sincronizar correos electrónicos entre
+    dispositivos hacen que sea una opción excelente.
+
+- nombre: Mole
+  icono: mole.webp
+  link: https://mole.fit/
+  plataformas: [macOS]
+  texto: >-
+    Utilizo Mole para analizar, optimizar y mantener el rendimiento de mi
+    Mac. Particularmente lo uso con [su extensión de
+    Raycast](https://www.raycast.com/jlrochin/mole).
+
+- nombre: Obsidian
+  icono: obsidian.webp
+  link: https://obsidian.md/
+  plataformas: [macOS, iOS]
+  texto: >-
+    Recientemente migré de Craft a Obsidian para mis notas diarias. Aún
+    estoy en pañales, pero el hecho de tener control total de mis archivos
+    es lo que me motivó a cambiarme.
+
+- nombre: omg.lol
+  icono: statuslog.webp
+  link: https://home.omg.lol/referred-by/mijo
+  boton: Crear cuenta
+  referido: true
+  texto: >-
+    [omg.lol](https://home.omg.lol/referred-by/mijo) es lo mejor que me ha
+    pasado en Internet en mucho tiempo. Tal vez debería escribir un post al
+    respecto, pero básicamente uso omg.lol para [actualizar mi
+    estatus](https://mijo.status.lol/), [actualizar mi página
+    `/now`](https://mijo.omg.lol/now), [usar
+    Mastodon](https://social.lol/@mijo), [emitir
+    *proofs*](https://mijo.proven.lol/) (o verificar mis cuentas), crear
+    [PURLs](https://purls.luiscarlospando.com/) y mucho más.
+
+- nombre: Parcel
+  icono: parcel.webp
+  link: https://parcel.app/
+  plataformas: [macOS, iOS]
+  texto: >-
+    Utilizo Parcel para rastrear mis pedidos en línea y algo que me gusta
+    mucho, es que automáticamente agrega mis pedidos de Amazon y me manda
+    notificaciones en la computadora o en mi teléfono.
+
+- nombre: Philips Hue
+  icono: philips-hue.webp
+  link: https://apps.apple.com/ni/app/philips-hue/id1055281310
+  plataformas: [iOS]
+  texto: >-
+    Uso Philips Hue para controlar la iluminación de mi casa.
+
+- nombre: Pica
+  icono: pica.webp
+  link: https://pica.joshpuckett.me/
+  plataformas: [macOS]
+  texto: >-
+    Pica es un hermoso font manager gratuito y nativo para macOS. Lo uso
+    para gestionar mis fonts de forma eficiente, hacer previews, colores y
+    aplicar estilos personalizados.
+
+- nombre: Pixelmator Pro
+  icono: pixelmator-pro.png
+  link: https://www.pixelmator.com/pro/
+  plataformas: [macOS]
+  texto: >-
+    Para edición de gráficos, Pixelmator Pro es una excelente opción. Ofrece
+    una interfaz intuitiva y una amplia gama de herramientas para crear y
+    editar imágenes.
+
+- nombre: Quanta
+  icono: quanta.webp
+  link: https://apps.apple.com/us/app/quanta-vinyl-companion/id1600262501
+  plataformas: [iOS]
+  texto: >-
+    En uno de los capítulos del podcast [Comfort
+    Zone](https://www.youtube.com/playlist?list=PLDSpdP6G2mHuQfDP4-fM8XQxLYmc90xNi)
+    mencionaron esta app. Parece magia pero esta app la uso para ver los
+    *lyrics* en tiempo real y para *scrobblear* mis vinilos a Last.fm.
+
+- nombre: Raycast
+  icono: raycast.webp
+  link: https://raycast.com/?via=luis-carlos
+  plataformas: [macOS]
+  referido: true
+  texto: >-
+    Raycast es la única app obligatoria en mi Mac (y 1Password también tal
+    vez 😜). Es tan versátil y útil que mejor [te invito a que tú mismo veas
+    de qué va](https://raycast.com/?via=luis-carlos).
+
+- nombre: Rex
+  icono: rex.webp
+  link: https://www.superlogical.com/rex
+  plataformas: [macOS, iOS]
+  texto: >-
+    Rex es una terminal moderna construida sobre libghostty (la librería
+    detrás de Ghostty). Muy útil para persistencia de sesiones, se
+    sincroniza entre devices y se puede automatizar con su CLI y scripts en
+    Lua.
+
+- nombre: Shortcuts
+  icono: shortcuts.webp
+  plataformas: [macOS, iOS]
+  texto: >-
+    Utilizo Shortcuts en mi computadora y en mi teléfono para realizar
+    distintos tipos de automatizaciones en mi día a día.
+
+- nombre: Shortery
+  icono: shortery.webp
+  link: https://lgerckens.de/shortery/
+  plataformas: [macOS]
+  texto: >-
+    Uso Shortery porque a los Shortcuts de Apple les falta una cosa muy
+    importante: triggers para ejecutar los shortcuts cumpliéndose ciertas
+    condiciones y también me sirve para automatizarlos.
+
+- nombre: Sleeve
+  id: sleeve-3
+  icono: sleeve-3.webp
+  link: https://replay.software/sleeve
+  plataformas: [macOS]
+  texto: >-
+    Sleeve es una pequeña (pero versátil) app para Mac que sirve para
+    mostrar lo que estoy escuchado actualmente en mi desktop. Es compatible
+    con Apple Music y con Spotify. Lo uso también para *scrobblear* a
+    Last.fm desde Apple Music.
+
+- nombre: Things
+  icono: things.webp
+  link: https://culturedcode.com/things/
+  plataformas: [macOS, iOS]
+  texto: >-
+    Es el administrador de tareas que uso, principalmente porque funciona
+    nativamente en mis dispositivos. Antes era usuario de Todoist, pero
+    ahora quise darle la oportunidad a Things.
+
+- nombre: Triode
+  icono: triode.webp
+  link: https://apps.apple.com/ni/app/triode-internet-radio/id1450027401
+  plataformas: [macOS]
+  texto: >-
+    Soy todavía muy fan de escuchar radio por Internet y acabo de descubrir
+    Triode que es una app que lo hace muy fácil.
+
+- nombre: Zed
+  icono: zed.webp
+  link: https://zed.dev/download
+  plataformas: [macOS]
+  texto: >-
+    Zed es mi editor de código favorito, más que nada por su velocidad,
+    personalización, características y diseño.

@@ -104,7 +104,8 @@ Para más apps puedes ir a mi [/uses][1].
 
 ---
 
-*Esta página está inspirada en [topfour.net][2]{:rel="me noopener" target="_blank"} y ahí puedes checar el top 4 de otros usuarios.*
+*Esta página está inspirada en [topfour.net][2]{:rel="me noopener" target="_blank"} y ahí puedes checar el top 4 de otros usuarios. También puedes ver [mis cosas favoritas][3], de una en una.*
 
 [1]: {{ site.url }}/uses/
 [2]: https://topfour.net/#top-4-list-ideas
+[3]: {{ site.url }}/favoritos/

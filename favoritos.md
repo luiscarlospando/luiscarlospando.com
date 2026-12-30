@@ -1,7 +1,7 @@
 ---
 layout: page
 title: Mis cosas favoritas
-description: Una lista de mis cosas favoritas, de una en una y sin ningún orden en particular.
+description: Mis cosas favoritas, de una en una y sin ningún orden en particular.
 image: /assets/images/logo.png
 tags: [favorites, favorite-things, favoritos, cosas-favoritas]
 permalink: /favoritos/
@@ -25,15 +25,16 @@ last-modified-at: <span id="last-updated-at">2026-12-29 22:50:00</span>
 </div>
 </div>
 
-## <i class="fa-solid fa-list-ul"></i> La lista completa
+<noscript><style>#favoritos-lista { display: block !important; }</style></noscript>
 
-<ul id="favoritos-lista">
+<ul id="favoritos-lista" hidden>
 {% for favorito in site.data.favoritos %}<li>{{ favorito.frase | escape }} <strong>{{ favorito.cosa | escape }}</strong></li>
 {% endfor %}</ul>
 
 ---
 
-*Esta página está inspirada en [My Favorite Thing][1]{:rel="noopener" target="_blank"} de mi amigo Axel. También puedes checar mi [Top 4][2].*
+*Esta página está inspirada en [My Favorite Thing][1]{:rel="noopener" target="_blank"} de mi amigo [Axel][3]{:rel="noopener" target="_blank"}. También puedes checar mi [Top 4][2].*
 
 [1]: https://mft.axel.mx/
 [2]: {{ site.url }}/top4/
+[3]: https://axel.mx/

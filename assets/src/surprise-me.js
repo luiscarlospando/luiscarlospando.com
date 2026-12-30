@@ -61,6 +61,7 @@ if (btnSurpriseMe) {
                     "https://luiscarlospando.com/changelog",
                     "https://luiscarlospando.com/developer",
                     "https://luiscarlospando.com/discord",
+                    "https://luiscarlospando.com/favoritos",
                     "https://luiscarlospando.com/games",
                     "https://luiscarlospando.com/games/favorites",
                     "https://luiscarlospando.com/guestbook",

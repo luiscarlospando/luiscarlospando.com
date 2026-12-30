@@ -1,5 +1,5 @@
 // Shows the /favoritos/ list one sentence at a time, in random order.
-// Without JS the page still has the full list.
+// The list itself is hidden; without JS the page shows it instead.
 const INTERVAL_MS = 4000;
 
 const slideshow = document.getElementById("favoritos");

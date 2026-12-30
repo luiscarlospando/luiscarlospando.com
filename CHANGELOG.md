@@ -8,6 +8,18 @@ permalink: /changelog/
 
 <p class="text-center">Todos los cambios a mi sitio se documentan en este archivo. Este proyecto sigue el formato [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).</p>
 
+## [`v2.86.0`](https://github.com/luiscarlospando/luiscarlospando.com/compare/v2.85.0...v2.86.0) - 2026-12-29
+
+- Administrar las apps de /uses desde _data/uses.yml [`7bb8cf2`](https://github.com/luiscarlospando/luiscarlospando.com/commit/7bb8cf2970c385484d676e3a2bfd60fb7ae30308)
+- Agregar script para sincronizar favoritos de Apple Music con ListenBrainz [`eac771c`](https://github.com/luiscarlospando/luiscarlospando.com/commit/eac771ce28812045d5f33e2fffdd888c6cfa7c58)
+- Agregar página Mis cosas favoritas [`d994bf4`](https://github.com/luiscarlospando/luiscarlospando.com/commit/d994bf48180e0001583ea9e40087077b2ae6cd3e)
+- Quitar loves de ListenBrainz al quitar favoritos en Apple Music [`e60aa00`](https://github.com/luiscarlospando/luiscarlospando.com/commit/e60aa005c39a8b4e1fad7e2aabad43f8e1cdcb80)
+- Actualizar Top 4 y Mis cosas favoritas [`939a951`](https://github.com/luiscarlospando/luiscarlospando.com/commit/939a951f1ad4f6aadc3335cc71fcf10f0644cca6)
+- Documentar en el README dónde se edita cada contenido [`665a5dc`](https://github.com/luiscarlospando/luiscarlospando.com/commit/665a5dcbf999f66cf4b22eb98afd7a8c00c3ca67)
+- Mostrar solo el carrusel en Mis cosas favoritas y enlazarla desde más lugares [`1add0ac`](https://github.com/luiscarlospando/luiscarlospando.com/commit/1add0ac86a59010d3b19267dc23c3312aaa53539)
+- Actualizar CHANGELOG [`3a7890c`](https://github.com/luiscarlospando/luiscarlospando.com/commit/3a7890cfc01dc0e74396bf9113f263a0ba059b28)
+- Deploy v2.86.0 [`4c0d35a`](https://github.com/luiscarlospando/luiscarlospando.com/commit/4c0d35a658e77c1037ccfad4fdb632d62f8c1def)
+
 ## [`v2.85.0`](https://github.com/luiscarlospando/luiscarlospando.com/compare/v2.84.0...v2.85.0) - 2026-12-17
 
 - Migrar /photos a some.pics [`10b98e8`](https://github.com/luiscarlospando/luiscarlospando.com/commit/10b98e8c9206cb00f6e44be616947779dd4ad2eb)

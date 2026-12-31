@@ -47,6 +47,15 @@
     sonido es muy, muy buena y además puedo administrar mis archivos locales
     también.
 
+- nombre: Ardia
+  icono: ardia.webp
+  link: https://ardia.dev/
+  plataformas: [macOS]
+  referido: true
+  texto: >-
+    Me tuve que poner a buscar otro navegador después de haber usado Dia un buen rato. La razón fue la absurda cantidad de RAM que consumía.
+    En estos días salen clones de Arc cada semana, así que veamos cómo me va con Ardia.
+
 - nombre: Calendar.app
   id: calendar
   icono: calendar.webp
@@ -84,18 +93,6 @@
     Current es un lector RSS que convierte tus feeds en un “río” de
     artículos que aparecen, duran lo necesario y se desvanecen, sin
     contadores de "no leídos" ni sensación de estar atrasado.
-
-- nombre: Dia
-  icono: dia.webp
-  link: https://diabrowser.com/invite/OP8OB9
-  plataformas: [macOS]
-  referido: true
-  texto: >-
-    Después de aguantar lo más que pude usando Arc, he decidido migrar
-    completamente a Dia, el sucesor de Arc. Arc ya solo estaba recibiendo
-    actualizaciones de seguridad y no tenía programadas nuevas
-    características. Considero que al día de hoy, Dia ya es aceptable y poco
-    a poco va pareciéndose más a Arc.
 
 - nombre: Discord
   icono: discord.webp

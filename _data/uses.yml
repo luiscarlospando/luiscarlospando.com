@@ -51,7 +51,6 @@
   icono: ardia.webp
   link: https://ardia.dev/
   plataformas: [macOS]
-  referido: true
   texto: >-
     Me tuve que poner a buscar otro navegador después de haber usado Dia un buen rato. La razón fue la absurda cantidad de RAM que consumía.
     En estos días salen clones de Arc cada semana, así que veamos cómo me va con Ardia.

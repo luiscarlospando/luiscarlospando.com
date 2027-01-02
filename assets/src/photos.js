@@ -1,7 +1,7 @@
-// Línea de tiempo de /photos: un solo "Cargar más" al final, títulos por año
-// que aparecen al llegar a sus fotos, y atajos para saltar a un año.
-// Las fotos restantes ya vienen en un <template>, así que no hay peticiones.
-// (load-more-photos.js es la versión del blog de WP, que carga este mismo bundle.)
+// /photos timeline: a single "Cargar más" button at the end, year headings
+// that appear when their photos are reached, and shortcuts to jump to a year.
+// The remaining photos already come in a <template>, so no requests are made.
+// (load-more-photos.js is the WP blog's version; the blog loads this same bundle.)
 import $ from "jquery";
 import Masonry from "masonry-layout";
 import imagesLoaded from "imagesloaded";
@@ -10,8 +10,8 @@ const STORAGE_KEY = "photos-position";
 
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
-// "hace 3 semanas", con los mismos cortes que human_time_diff() de WordPress
-// para que se lea igual que en los posts del blog. Sin JS queda la fecha.
+// "hace 3 semanas", with the same cutoffs as WordPress's human_time_diff()
+// so it reads the same as in the blog posts. Without JS the date stays.
 const RELATIVE_UNITS = [
     ["year", 365 * 86400],
     ["month", 30 * 86400],
@@ -44,8 +44,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const findCard = (id) => timeline.querySelector(`.grid-item[data-photo-id="${id}"]`);
     const loadedCount = () => timeline.querySelectorAll(".grid-item").length;
 
-    // Las imágenes traen width/height, así que Masonry puede acomodarlas sin
-    // esperar a que carguen; el relayout es solo por si alguna no los trae.
+    // Images come with width/height, so Masonry can place them without waiting
+    // for them to load; the relayout is only in case one of them lacks those.
     function watchImages(grid, items) {
         imagesLoaded(items).on("progress", () => Masonry.data(grid).layout());
     }
@@ -102,7 +102,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
-    // Carga, en bloques completos, hasta incluir la primera tarjeta que coincida.
+    // Loads, in full batches, until the first matching card is included.
     function loadUntil(selector) {
         const cards = [...(rest?.querySelectorAll(".grid-item") ?? [])];
         const index = cards.findIndex((card) => card.matches(selector));
@@ -114,14 +114,14 @@ document.addEventListener("DOMContentLoaded", () => {
         document.getElementById(year)?.scrollIntoView({ behavior });
     }
 
-    // Al volver de una foto (botón atrás o "Regresar a Fotos") se recupera lo
-    // que ya estaba cargado y se deja a la vista la foto de la que se viene.
+    // When coming back from a photo (back button or "Regresar a Fotos"), restores
+    // what was already loaded and brings the photo the user came from into view.
     function restorePosition() {
         let saved = null;
         try {
             saved = JSON.parse(sessionStorage.getItem(STORAGE_KEY));
         } catch {
-            // sessionStorage no disponible o dañado: se empieza desde arriba
+            // sessionStorage unavailable or corrupted: start from the top
         }
 
         const navigation = performance.getEntriesByType("navigation")[0]?.type;
@@ -139,8 +139,8 @@ document.addEventListener("DOMContentLoaded", () => {
         history.scrollRestoration = "manual";
         const show = () => findCard(id).scrollIntoView({ block: "center", behavior: "instant" });
         show();
-        // Arriba hay contenido que llega después (estatus, clima…) y lo mueve todo,
-        // así que se reajusta al terminar, salvo que ya se haya hecho scroll.
+        // Content above arrives later (status, weather…) and shifts everything,
+        // so readjust once loading ends, unless the user has already scrolled.
         let moved = false;
         ["wheel", "touchstart", "keydown", "pointerdown"].forEach((type) =>
             addEventListener(type, () => (moved = true), { once: true, passive: true })
@@ -168,7 +168,7 @@ document.addEventListener("DOMContentLoaded", () => {
             const position = { id: card.dataset.photoId, count: loadedCount() };
             sessionStorage.setItem(STORAGE_KEY, JSON.stringify(position));
         } catch {
-            // Sin sessionStorage solo se pierde la posición al volver
+            // Without sessionStorage, only the position on return is lost
         }
     });
 

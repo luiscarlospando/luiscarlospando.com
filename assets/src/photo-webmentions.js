@@ -1,5 +1,5 @@
-// Likes, boosts y respuestas (webmentions) en las páginas de /photos/<id>/.
-// Mismo diseño que el de los posts del blog (footer.php del tema de WP).
+// Likes, boosts and replies (webmentions) on the /photos/<id>/ pages.
+// Same design as the one in the blog posts (the WP theme's footer.php).
 import DOMPurify from "dompurify";
 import dayjs from "dayjs";
 import "dayjs/locale/es-mx";
@@ -12,8 +12,8 @@ const API_URL = "https://webmention.io/api/mentions.jf2";
 const DEFAULT_AVATAR = "https://www.gravatar.com/avatar/?d=mp&s=100";
 const LINK_ATTRS = 'target="_blank" rel="ugc nofollow noopener noreferrer"';
 
-// Todo lo que viene en una webmention lo escribió alguien más: los textos se
-// escapan, las URLs deben ser http(s) y el HTML de las respuestas se sanea.
+// Everything in a webmention was written by someone else: text is escaped,
+// URLs must be http(s) and the HTML in replies is sanitized.
 const escapeHtml = (text) =>
     String(text ?? "").replace(
         /[&<>"']/g,
@@ -118,7 +118,7 @@ function show(id, icon, title, mentions, render) {
 }
 
 document.addEventListener("DOMContentLoaded", async () => {
-    // Solo existe en el layout de fotos; el blog usa su propio script
+    // Only exists in the photo layout; the blog uses its own script
     const { targets } = document.getElementById("webmentions-comments")?.dataset ?? {};
     if (!targets) return;
 

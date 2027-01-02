@@ -46,7 +46,8 @@ function pickFields(pic) {
         alt: (pic.alt_text || pic.alt || '').trim(),
         // Toot URL, when the pic was cross-posted from some.pics
         toot_url: tootUrl(pic.mastodon),
-        tags: [...new Set(pic.tags ?? [])],
+        // Some tags come with their own "#", which the photo layout already adds
+        tags: [...new Set((pic.tags ?? []).map((tag) => tag.replace(/^#+/, '')))].filter(Boolean),
         ...dimensions(pic.exif),
     };
 }
